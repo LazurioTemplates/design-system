@@ -11,7 +11,7 @@ adoption and for modules that use the design system see
 
 The App is generation **`app/v1`**: the content is Markdown and JSON in Git,
 edited through pull requests, with no data of its own. The tools follow the
-stack profile **[`content@2027.02`](https://github.com/Lazurio/LazurioPlatform/blob/main/docs/stack-profiles.md#content)**:
+stack profile **[`content@2027.04`](https://github.com/Lazurio/LazurioPlatform/blob/main/docs/stack-profiles.md#content)**:
 
 | Tool | Version | Why |
 | --- | --- | --- |
@@ -20,7 +20,7 @@ stack profile **[`content@2027.02`](https://github.com/Lazurio/LazurioPlatform/b
 | `@astrojs/check` | 0.9.12 | Type check of `.astro` files |
 | TypeScript | 6.0.3 | `astro check` does not support TypeScript 7 yet |
 | Biome | 2.6.4 | Lint and format in one tool |
-| `@lazurio/module-kit` | 0.6.0 | Listener, shutdown and development server options |
+| `@lazurio/module-kit` | 0.7.0 | Listener, shutdown and development server options |
 
 The App adds, as development dependencies only, React and React DOM 19.3.1
 with `@types/react` and `@types/react-dom` 19.3.0 (the pins of the `app`
@@ -28,6 +28,11 @@ profile), to type-check the React components and render them in the parity
 test, and `iconoir` 7.12.2, the source of the icons. The viewer renders no
 React island. Every version is exact, `bun.lock` is committed, and Biome keeps
 its Markdown and YAML formatters off and leaves `.astro` files out.
+
+`@lazurio/module-kit` v0.7.0 brings the DEV frame, but the App does not
+register it: Astro renders its pages without Vite's `transformIndexHtml`,
+which `viteDevFramePlugin` needs, so the `content` profile takes the pin
+without a plugin until module-kit offers a way for Astro.
 
 Beside the App, `package.json` at the root of the repository is the design
 system's **package** (`design-system`): it exports `app/v1/kit` to the modules
