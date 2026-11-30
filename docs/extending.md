@@ -151,6 +151,19 @@ request keeps the module as it was; an undo is a reviewed revert, never a
 reset. Once merged, release the Organization's design system; its modules take
 the new state by moving their pin ([adoption.md](adoption.md#taking-a-newer-release)).
 
+### From 2.2.0 to 2.3.0
+
+Release 2.3.0 moves the App onto the stack profile `content@2027.04` with
+`@lazurio/module-kit` v0.7.0; the brand, the tokens and the screens do not
+change. Resolve the merge as for 2.2.0 below: `app/v1/package.json` is mixed
+(the template's dependency versions, the Organization's `lazurio.runtime`
+`id`, `title`, `company` and `module`), `bun.lock` takes the template's side,
+`brand/` stays the Organization's. Astro does not pass its pages through
+Vite's `transformIndexHtml`, so the App gets no DEV frame from this release.
+
+Modules on `#v2.2.0` move their pin only when they want this release; nothing
+in their own files changes.
+
 ### From 2.1.0 to 2.2.0
 
 Release 2.2.0 moves the App onto the stack profile `content@2027.02` with
