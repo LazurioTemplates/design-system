@@ -6,6 +6,8 @@ The dated entries below (`YYYYMMDD`) come from before the template.
 
 ## Unreleased
 
+## 2.3.0 — 2026-11-30
+
 ### For whoever runs it
 
 - The stack profile release `content@2027.04`: `@lazurio/module-kit` v0.7.0
