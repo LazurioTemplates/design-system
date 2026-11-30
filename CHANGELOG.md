@@ -6,6 +6,13 @@ The dated entries below (`YYYYMMDD`) come from before the template.
 
 ## Unreleased
 
+### For whoever runs it
+
+- The stack profile release `content@2027.04`: `@lazurio/module-kit` v0.7.0
+  instead of v0.6.0. The App takes the pin without the new DEV frame: Astro
+  renders its pages without Vite's `transformIndexHtml`, which the frame's
+  plugin needs. The brand, the tokens and the screens do not change.
+
 ## 2.2.0 — 2026-11-24
 
 ### For whoever runs it
