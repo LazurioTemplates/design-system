@@ -231,8 +231,7 @@
 }
 
 .ds-section-head__title {
-  flex: 1;
-  min-width: 0;
+  flex: 1 0 auto;
   margin: 0;
   font-family: var(--ds-type-app-heading-font);
   font-size: var(--ds-type-app-heading-size);
