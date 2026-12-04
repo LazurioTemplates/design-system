@@ -25,15 +25,10 @@
   overscroll-behavior: contain;
 }
 
+/* The module's stone, its name and the brand, as in Lazurio's Apps. */
 .viewer__brand {
-  display: grid;
-  gap: var(--ds-space-4);
-  padding: 0 var(--ds-space-12);
-}
-
-.viewer__product {
-  color: var(--ds-color-ink-muted);
-  font-size: var(--ds-type-meta-size);
+  display: flex;
+  padding: 0 var(--ds-space-8);
 }
 
 .viewer__nav {
@@ -578,4 +573,19 @@
   line-height: var(--ds-type-display-leading);
   letter-spacing: var(--ds-type-display-tracking);
   font-variant-numeric: tabular-nums;
+}
+
+/* The first page's tips: three cards with their actions. */
+.grid--three {
+  grid-template-columns: repeat(auto-fit, minmax(calc(var(--ds-size-sidebar) * 0.9), 1fr));
+}
+
+.work-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-space-8);
+}
+
+.page > .ds-start {
+  margin-block: var(--ds-space-24) var(--ds-space-8);
 }

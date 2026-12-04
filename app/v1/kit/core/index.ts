@@ -5,6 +5,7 @@ export * from "../tokens";
 export * from "./button";
 export * from "./classes";
 export * from "./contrast";
+export * from "./copy";
 export * from "./dialog";
 export * from "./html";
 export * from "./i18n";

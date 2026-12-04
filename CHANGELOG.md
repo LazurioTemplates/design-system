@@ -6,6 +6,38 @@ The dated entries below (`YYYYMMDD`) come from before the template.
 
 ## Unreleased
 
+## 3.1.0 — 2026-12-04
+
+People who take the design system are guided through making it their own,
+and every App of the Marketplace can do the same with one component.
+
+### What people see
+
+- **Getting started** on the viewer's first page: name and summary, logo,
+  colour, fonts, voice and samples. Each step says what to give, ticks itself
+  off once the brand no longer carries the example's value, opens its page,
+  and copies a sentence for the person's agent ("Ask your agent"). It
+  can be hidden and disappears when every step is done.
+- **How to work with it**: three short tips with their sentences for the
+  agent (new modules, changing the brand, presentations and documents).
+- **The module's stone** beside the viewer's name instead of the example's
+  logo, as in Lazurio's Apps.
+- **GettingStarted**, a new component in Astro and React with the same props,
+  and its page in the viewer; a button with `data-ds-copy` copies its text
+  (`bindCopy`, `copyText`).
+
+### For whoever takes it
+
+- The steps live in `content/getting-started.json` (the template's): the
+  viewer reads them, and `docs/adoption.md` (step 7) has the agent walk the
+  person through the same steps, ask for what it cannot find and invent
+  nothing. The `design-system` skill says how to give a module its App frame
+  and its Getting started.
+- `app/v1/public/stone.png` is the module's stone, a Lazurio brand asset
+  outside the MIT License (`NOTICE`).
+- Nothing changes for modules on `#v3.0.0`; they move their pin when they
+  want `GettingStarted`.
+
 ## 3.0.0 — 2026-12-04
 
 The design system takes Lazurio's own App look as its default: the frame of

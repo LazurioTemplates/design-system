@@ -150,6 +150,24 @@ module's repository (the viewer links each page to its source there), and in
 you merged. Keep `LICENSE` and `NOTICE`; MIT and the third-party licences
 require them to stay with the copy.
 
+**Getting started with the person.** The steps that make the design system
+the Organization's own are in [`content/getting-started.json`](../content/getting-started.json):
+name and summary, logo, colour, fonts, voice and samples. The viewer shows
+them on its first page until they are done, and you walk the person through
+the same steps, in their language, one at a time:
+
+1. Say what the step needs in the person's words, from the step's `text`
+   ("the symbol and the full logo as SVG, for a light and a dark background").
+2. Look for it first in the Organization's own sources (its website, brand
+   brief, voice guide, the files the person uploaded to Files in Lazurio).
+   What you cannot find, ask the person for with the question tool; never
+   invent a logo, a colour, a font or a sentence of the brand's voice.
+3. Make the change in `brand/` and show the person the pages it touches, in
+   light and dark mode, before it goes into the pull request.
+
+A step the person wants to leave for later stays open; the viewer keeps
+showing it. When every step is done the list disappears by itself.
+
 **Brand** (the `empty` start, or when the Organization is ready): follow
 [Replacing the brand](extending.md#replacing-the-brand). Everything happens
 in `brand/`: name and summary in Czech and English, the palette, the fonts
@@ -243,7 +261,7 @@ vendored Impeccable skill), ignoring `files`.
 
 In the App's `package.json`, under `dependencies`:
 
-- a template of the Marketplace (public): `"design-system": "github:LazurioTemplates/design-system#v3.0.0"`;
+- a template of the Marketplace (public): `"design-system": "github:LazurioTemplates/design-system#v3.1.0"`;
 - a module of an Organization (its design system is private):
   `"design-system": "git+ssh://git@github.com/<Organization>/design-system.git#v<version>"`.
 

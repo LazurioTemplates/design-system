@@ -1,0 +1,102 @@
+/* Getting started: the few steps that make a module the Organization's own,
+ * at the top of its first page until they are done or hidden. A step says
+ * what to do in one sentence, ticks itself off by the data, and offers the
+ * place in the App and the sentence for the person's agent. */
+
+.ds-start {
+  overflow: hidden;
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-color-surface);
+  box-shadow: var(--ds-shadow-ring);
+}
+
+.ds-start[hidden] {
+  display: none;
+}
+
+.ds-start__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ds-space-8) var(--ds-space-12);
+  padding: var(--ds-space-12) var(--ds-space-12) var(--ds-space-12) var(--ds-space-20);
+}
+
+.ds-start__title {
+  flex: 1 0 auto;
+  margin: 0;
+  font-family: var(--ds-type-app-heading-font);
+  font-size: var(--ds-type-app-heading-size);
+  font-weight: var(--ds-type-app-heading-weight);
+  line-height: var(--ds-type-app-heading-leading);
+  letter-spacing: var(--ds-type-app-heading-tracking);
+}
+
+.ds-start__steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(calc(var(--ds-size-sidebar) * 0.7), 1fr));
+  margin: 0;
+  padding: 0;
+  border-block-start: var(--ds-size-border) solid var(--ds-color-line);
+  list-style: none;
+}
+
+.ds-start__step {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: auto 1fr auto;
+  gap: var(--ds-space-4) var(--ds-space-8);
+  padding: var(--ds-space-16) var(--ds-space-16) var(--ds-space-16) var(--ds-space-20);
+  box-shadow: inset var(--ds-size-border) 0 0 var(--ds-color-line);
+}
+
+.ds-start__check {
+  display: grid;
+  place-items: center;
+  width: var(--ds-size-icon-md);
+  height: var(--ds-size-icon-md);
+  border-radius: var(--ds-radius-pill);
+  box-shadow: inset 0 0 0 var(--ds-size-indicator) var(--ds-color-line-strong);
+  color: var(--ds-color-on-action);
+}
+
+.ds-start__step[data-done] .ds-start__check {
+  background: var(--ds-color-success);
+  box-shadow: none;
+}
+
+.ds-start__step-title {
+  align-self: center;
+  margin: 0;
+  font-size: var(--ds-type-label-size);
+  font-weight: var(--ds-type-status-weight);
+  line-height: var(--ds-type-label-leading);
+}
+
+.ds-start__step[data-done] .ds-start__step-title {
+  color: var(--ds-color-ink-muted);
+}
+
+.ds-start__text {
+  grid-column: 2;
+  margin: 0;
+  color: var(--ds-color-ink-muted);
+  font-size: var(--ds-type-meta-size);
+  line-height: var(--ds-type-meta-leading);
+}
+
+.ds-start__actions {
+  display: flex;
+  flex-wrap: wrap;
+  grid-column: 2;
+  gap: var(--ds-space-8);
+  margin-block-start: var(--ds-space-8);
+}
+
+.ds-start__prompt {
+  --_bg: var(--ds-color-accent-soft);
+  --_fg: var(--ds-color-accent-strong);
+  --_ring: inset 0 0 0 var(--ds-size-border) var(--ds-color-info-line);
+  --_ring-hover: inset 0 0 0 var(--ds-size-border) var(--ds-color-accent);
+  --_bg-hover: var(--ds-color-accent-soft);
+}

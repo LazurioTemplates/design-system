@@ -151,6 +151,15 @@ request keeps the module as it was; an undo is a reviewed revert, never a
 reset. Once merged, release the Organization's design system; its modules take
 the new state by moving their pin ([adoption.md](adoption.md#taking-a-newer-release)).
 
+### From 3.0.0 to 3.1.0
+
+Release 3.1.0 adds Getting started: the steps in `content/getting-started.json`
+on the viewer's first page, the component `GettingStarted` and the module's
+stone (`app/v1/public/stone.png`) beside the viewer's name. Merge it as any
+release; `brand/` stays the Organization's. An adopted design system whose
+brand is already its own shows no steps: each is done. Modules move their pin
+to `#v3.1.0` when they want `GettingStarted`.
+
 ### From 2.3.0 to 3.0.0
 
 Release 3.0.0 makes Lazurio's own App look the default. Merge it as any

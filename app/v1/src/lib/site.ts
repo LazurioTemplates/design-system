@@ -56,6 +56,7 @@ export const PAGES: Page[] = [
   page("foundations/illustrations", "foundations", "Ilustrace", "Illustrations"),
   page("components", "components", "Všechny komponenty", "All components"),
   page("components/app-frame", "components", "Rám aplikace", "App frame"),
+  page("components/getting-started", "components", "Začínáme", "Getting started"),
   page("components/button", "components", "Tlačítko", "Button"),
   page("components/form", "components", "Formulářové prvky", "Form fields"),
   page("components/table", "components", "Tabulka", "Table"),

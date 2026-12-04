@@ -2,18 +2,26 @@
 import Badge from "design-system/astro/Badge.astro";
 import Button from "design-system/astro/Button.astro";
 import Card from "design-system/astro/Card.astro";
+import GettingStarted from "design-system/astro/GettingStarted.astro";
 import Switch from "design-system/astro/Switch.astro";
 import TextField from "design-system/astro/TextField.astro";
 import Demo from "../components/Demo.astro";
 import Markdown from "../components/Markdown.astro";
 import Section from "../components/Section.astro";
+import { startSteps, workTips } from "../lib/getting-started";
 import { href } from "../lib/site";
 import type { ViewProps } from "./types";
 
 type Props = ViewProps;
 const { locale, entry } = Astro.props;
+const steps = startSteps(locale);
+const tips = workTips(locale);
 const t = {
   cs: {
+    start: "Udělejte design system svým",
+    work: "Jak s ním pracovat",
+    prompt: "Zadat agentovi",
+    copied: "Zkopírováno",
     showcase: "Na první pohled",
     sections: "Co tu najdete",
     save: "Uložit nabídku",
@@ -31,6 +39,10 @@ const t = {
     ],
   },
   en: {
+    start: "Make the design system your own",
+    work: "How to work with it",
+    prompt: "Ask your agent",
+    copied: "Copied",
     showcase: "At a glance",
     sections: "What is here",
     save: "Save the quote",
@@ -54,6 +66,21 @@ const t = {
     <h1 class="ds-type-display">{entry.data.title}</h1>
     <p class="ds-type-lead">{entry.data.description}</p>
   </header>
+  <GettingStarted id="design-system-start" title={t.start} steps={steps} locale={locale} />
+  <Section title={t.work} id="work">
+    <div class="grid grid--three">
+      {
+        tips.map((tip) => (
+          <Card title={tip.title} description={tip.text}>
+            <div slot="footer" class="work-actions">
+              {tip.action && <Button size="sm" href={tip.action.href}>{tip.action.label}</Button>}
+              {tip.prompt && <Button size="sm" icon="copy" class="ds-start__prompt" data-ds-copy={tip.prompt} data-ds-copied={t.copied}>{t.prompt}</Button>}
+            </div>
+          </Card>
+        ))
+      }
+    </div>
+  </Section>
   <Section title={t.showcase} id="showcase">
     <Demo locale={locale} layout="stack">
       {
@@ -81,3 +108,9 @@ const t = {
   </Section>
   <Markdown entry={entry} />
 </article>
+
+<script>
+  import { bindCopy } from "design-system/core/copy";
+
+  bindCopy();
+</script>

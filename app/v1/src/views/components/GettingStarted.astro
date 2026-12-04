@@ -1,0 +1,44 @@
+---
+import GettingStarted from "design-system/astro/GettingStarted.astro";
+import Demo from "../../components/Demo.astro";
+import type { ViewProps } from "../types";
+import Layout from "./Layout.astro";
+
+type Props = ViewProps;
+const props = Astro.props;
+const { locale } = props;
+const t = {
+  cs: {
+    title: "Začínáme s Fakturací",
+    steps: [
+      { id: "company", title: "Údaje firmy", text: "IČO, adresa a bankovní účet na fakturu.", done: true, action: { label: "Nastavení", href: "#example" } },
+      { id: "customers", title: "Zákazníci", text: "Převezměte adresář z tabulky nebo z účetnictví.", action: { label: "Import", href: "#example" }, prompt: "Převezmi zákazníky z exportu v Souborech a ukaž mi náhled, než je uložíš." },
+      { id: "mail", title: "Pošta", text: "Napojte poštu v Lazuriu, agent pak pošle fakturu e-mailem.", prompt: "Připrav koncept e-mailu s fakturou pro zákazníka, který zaplatí jako první." },
+    ],
+  },
+  en: {
+    title: "Getting started with Invoicing",
+    steps: [
+      { id: "company", title: "Company details", text: "Company ID, address and bank account for the invoice.", done: true, action: { label: "Settings", href: "#example" } },
+      { id: "customers", title: "Customers", text: "Take your address book from a spreadsheet or your accounting.", action: { label: "Import", href: "#example" }, prompt: "Take our customers from the export in Files and show me a preview before you save them." },
+      { id: "mail", title: "Mail", text: "Connect your mail in Lazurio; your agent then sends an invoice by e-mail.", prompt: "Draft an e-mail with the invoice for the customer who pays first." },
+    ],
+  },
+}[locale];
+const code = {
+  astro: `
+---
+import GettingStarted from "design-system/astro/GettingStarted.astro";
+---
+<GettingStarted id="invoicing-start" title="${t.title}" steps={steps} locale="${locale}" />`,
+  react: `
+import { GettingStarted } from "design-system/react";
+
+<GettingStarted id="invoicing-start" title="${t.title}" steps={steps} locale="${locale}" />`,
+};
+---
+<Layout {...props} code={code}>
+  <Demo slot="example" locale={locale} layout="stack" single>
+    {() => <GettingStarted id="component-start" title={t.title} steps={t.steps} locale={locale} headingLevel={3} />}
+  </Demo>
+</Layout>
