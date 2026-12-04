@@ -9,6 +9,7 @@ colors:
   surface-hover: "#f5f4f3"
   surface-selected: "#ecebea"
   surface-raised: "#ffffff"
+  sidebar: "#f5f4f3"
   ink: "#090909"
   ink-muted: "#707070"
   ink-faint: "#8c8c8c"
@@ -22,53 +23,72 @@ colors:
   action-hover: "#262626"
   on-action: "#ffffff"
   focus: "#090909"
-  danger: "#a72a4b"
+  danger: "#c33350"
   danger-soft: "#fff0f2"
-  danger-line: "#febdc5"
+  danger-line: "#f6d6de"
   danger-solid: "#a72a4b"
   on-danger: "#ffffff"
-  warning: "#8c5100"
-  warning-soft: "#fcf4ea"
-  warning-line: "#eacba8"
-  success: "#007547"
-  success-soft: "#edf9f1"
-  success-line: "#b1ddc4"
+  warning: "#93600c"
+  warning-soft: "#fff7dc"
+  warning-line: "#efdfac"
+  success: "#087d55"
+  success-soft: "#e7fbef"
+  success-line: "#c8efdb"
   info: "#0b0eb4"
   info-soft: "#ebf1fe"
   info-line: "#a8b9fb"
-  dark-bg: "#090909"
-  dark-surface: "#171717"
-  dark-surface-muted: "#262626"
-  dark-surface-hover: "#262626"
-  dark-surface-selected: "#3d3d3d"
-  dark-surface-raised: "#262626"
-  dark-ink: "#fbfaf9"
-  dark-ink-muted: "#8c8c8c"
-  dark-ink-faint: "#515151"
+  data: "#0d12db"
+  data-soft: "#d2ddfd"
+  band: "#0c0c53"
+  band-tile: "#0c0d72"
+  band-edge: "#0b0e91"
+  band-ink: "#ffffff"
+  band-ink-muted: "#a8b9fb"
+  band-data: "#7083f7"
+  band-data-plan: "#0b0eb4"
+  dark-bg: "#1e1e1e"
+  dark-surface: "#252525"
+  dark-surface-muted: "#2b2b2b"
+  dark-surface-hover: "#2b2b2b"
+  dark-surface-selected: "#313131"
+  dark-surface-raised: "#2b2b2b"
+  dark-sidebar: "#171717"
+  dark-ink: "#f0f0f0"
+  dark-ink-muted: "#a4a4a4"
+  dark-ink-faint: "#747474"
   dark-line: "#3d3d3d"
-  dark-line-strong: "#707070"
+  dark-line-strong: "#747474"
   dark-accent: "#7083f7"
   dark-accent-strong: "#a8b9fb"
   dark-accent-soft: "#080935"
-  dark-on-accent: "#090909"
-  dark-action: "#fbfaf9"
-  dark-action-hover: "#dddcdb"
-  dark-on-action: "#090909"
-  dark-focus: "#fbfaf9"
-  dark-danger: "#f68d9e"
-  dark-danger-soft: "#300611"
-  dark-danger-line: "#6a142c"
+  dark-on-accent: "#171717"
+  dark-action: "#f0f0f0"
+  dark-action-hover: "#cccccc"
+  dark-on-action: "#171717"
+  dark-focus: "#f0f0f0"
+  dark-danger: "#ff9a9e"
+  dark-danger-soft: "#3c2025"
+  dark-danger-line: "#92565d"
   dark-danger-solid: "#f68d9e"
-  dark-on-danger: "#090909"
-  dark-warning: "#d9a66a"
-  dark-warning-soft: "#271300"
-  dark-warning-line: "#583000"
-  dark-success: "#77c49c"
-  dark-success-soft: "#001f10"
-  dark-success-line: "#004829"
+  dark-on-danger: "#171717"
+  dark-warning: "#e9c279"
+  dark-warning-soft: "#362e1f"
+  dark-warning-line: "#6b5a36"
+  dark-success: "#86d7a6"
+  dark-success-soft: "#163326"
+  dark-success-line: "#326449"
   dark-info: "#a8b9fb"
   dark-info-soft: "#080935"
   dark-info-line: "#0c0d72"
+  dark-data: "#7083f7"
+  dark-data-soft: "#0c0c53"
+  dark-band: "#0c0c53"
+  dark-band-tile: "#0c0d72"
+  dark-band-edge: "#0b0e91"
+  dark-band-ink: "#ffffff"
+  dark-band-ink-muted: "#a8b9fb"
+  dark-band-data: "#7083f7"
+  dark-band-data-plan: "#0b0eb4"
   neutral-0: "#ffffff"
   neutral-25: "#fbfaf9"
   neutral-50: "#f5f4f3"
@@ -199,6 +219,54 @@ typography:
     fontSize: "14px"
     fontWeight: 400
     lineHeight: 1.5
+  app-title:
+    fontFamily: "Inter Tight Variable, Inter Tight, Inter, system-ui, sans-serif"
+    fontSize: "28px"
+    fontWeight: 600
+    lineHeight: 1.15
+    letterSpacing: "-0.016em"
+  app-heading:
+    fontFamily: "Inter Tight Variable, Inter Tight, Inter, system-ui, sans-serif"
+    fontSize: "17px"
+    fontWeight: 600
+    lineHeight: 1.3
+    letterSpacing: "-0.015em"
+  app-body:
+    fontFamily: "Inter Variable, Inter, system-ui, sans-serif"
+    fontSize: "13.5px"
+    fontWeight: 400
+    lineHeight: 1.45
+    letterSpacing: "-0.011em"
+  app-label:
+    fontFamily: "Inter Variable, Inter, system-ui, sans-serif"
+    fontSize: "13.5px"
+    fontWeight: 500
+    lineHeight: 1.35
+    letterSpacing: "-0.01em"
+  app-nav:
+    fontFamily: "Inter Variable, Inter, system-ui, sans-serif"
+    fontSize: "14.5px"
+    fontWeight: 400
+    lineHeight: 1.35
+    letterSpacing: "-0.012em"
+  app-meta:
+    fontFamily: "Inter Variable, Inter, system-ui, sans-serif"
+    fontSize: "12.5px"
+    fontWeight: 400
+    lineHeight: 1.4
+    letterSpacing: "-0.006em"
+  app-value:
+    fontFamily: "Inter Tight Variable, Inter Tight, Inter, system-ui, sans-serif"
+    fontSize: "22px"
+    fontWeight: 600
+    lineHeight: 1.15
+    letterSpacing: "-0.016em"
+  app-figure:
+    fontFamily: "Inter Tight Variable, Inter Tight, Inter, system-ui, sans-serif"
+    fontSize: "36px"
+    fontWeight: 600
+    lineHeight: 1.05
+    letterSpacing: "-0.02em"
 rounded:
   xs: "3px"
   sm: "6px"
@@ -350,18 +418,20 @@ The sources are `brand/brand.json` (the brand: palette, fonts, radius, logo), `t
 
 ## Layout
 
-- A page is paper (`bg`) with white objects (`surface`) on it, separated by hairlines (`line`).
+- A page is paper (`bg`) with white objects (`surface`) on it, edged by rings.
+- An App sits in the App frame (`.ds-app`): a grey column (`sidebar`) with the module's mark, a search and the navigation, the page beside it with a page head (title, help, one line of state, one primary action). Inside it every component takes the App's density: 32 px controls, 13.5 px text (`app-*` sizes and type roles).
 - Spacing comes only from the `space-*` scale; the token's name is its value in pixels.
 - Breakpoints: sm 640px, md 768px, lg 1024px, xl 1280px. Detect devices by capability (`hover`, `pointer`), never by width or user agent.
 
 ## Elevation & Depth
 
-- Objects in the page flow have a hairline and no shadow. Emphasis is a surface one step darker (`surface-selected`), never a shadow or a coloured fill.
-- The one shadow, `shadow-float`, belongs to the floating layer only: menus, dialogs, toasts, always with a `line` border. The dialog's backdrop is `shadow-overlay`.
+- Depth has three levels and the shadow grows with height: `shadow-raised` for a control above its surface (a switch thumb, the chosen segment), `shadow-lifted` for a white piece on a grey stage (a card on a board), `shadow-float` for the floating layer (menus, dialogs, toasts). The dialog's backdrop is `shadow-overlay`, blurred.
+- The edge of a card, table or band is `shadow-ring`, not a grey border; buttons and fields carry `shadow-control` (firmer on hover, `shadow-control-hover`, and while typing, `shadow-control-focus`). Objects in the page flow have no shadow beyond their ring. Emphasis is a surface one step darker (`surface-selected`), never a coloured fill.
+- The deep band (`band`, tiles `band-tile`) is the brand's one large colour surface, at most once on a screen, for the figure that matters most. Data in charts and meters is `data` on `data-soft`.
 
 ## Shapes
 
-- **Pill** (`rounded.pill`) for what you press or fill: buttons, single-line fields, selects, switches, badges.
+- **Pill** (`rounded.pill`) on a website for what you press or fill (buttons, single-line fields, selects) and everywhere for switches, badges and filter chips. Inside an App (`.ds-app`) buttons, single-line fields and selects are **md** rounded rectangles, as in Lazurio.
 - **xs** for the data tag (`Tag`), the only square control shape; **sm** for icon buttons and navigation items; **md** for cards, dialogs, alerts, multi-line fields and tables; **lg** for large showcase surfaces.
 
 ## Components
@@ -370,13 +440,15 @@ The components exist for Astro (`design-system/astro`) and React (`design-system
 
 - **Button**: primary (one per screen), secondary (default), soft, quiet, danger; sizes sm, md, lg; icon-only buttons need `label`; `busy` while an action runs (the button keeps focus and does not act again).
 - **Form fields**: TextField, TextArea, Select, Checkbox, RadioGroup, Switch. Label above, hint before the control, error after it, connected by `aria-describedby`; optional fields are marked, required ones are not; field text is at least 16 px.
-- **Table**: a wrapper that scrolls sideways and takes focus, a caption, a quiet head, numbers right-aligned with `ds-table__num`, states as badges.
-- **Card**: a white object with a hairline; title, description, body, footer; or a whole-card link.
+- **Table**: a wrapper with a ring that scrolls sideways and takes focus, a caption, a quiet head on the page colour, numbers right-aligned with `ds-table__num`, states as plain badges (`plain`).
+- **Card**: a white object with a ring; title, description, body, footer; or a whole-card link; `tone="lifted"` on a grey stage.
+- **App frame and PageHeader**: `.ds-app` and its parts; `PageHeader` with title, `meta`, help and actions; `.ds-section-head` for a section with its filters.
+- **Band and BandStat**: the deep band with one `lead` figure and `tile` figures. **Meter**: a share in the data colour with its number. **Filter chips** (`.ds-chip` in a `fieldset.ds-chips`) and **segmented tabs** (`Tabs variant="segmented"`).
 - **Dialog**: the native modal `<dialog>`; title asks the question, the action button names the action, primary last.
 - **Navigation**: `Nav` (vertical or horizontal; the current page is `surface-selected`, never colour) and `Breadcrumbs`.
-- **Tabs**: views of one thing; arrows move and select; tabs never animate.
+- **Tabs**: views of one thing; arrows move and select; tabs never animate; `variant="segmented"` for two to four views of a list.
 - **Badge** reports a state with colour, icon and word; **Tag** labels data.
-- **Alert** reports a result in the page and stays; **Toast** confirms what just happened and leaves after six seconds (errors stay).
+- **Alert** reports a result in the page and stays (`inline` for one line with its action, such as changes waiting to be published); **Toast** confirms what just happened and leaves after six seconds (errors stay).
 - **EmptyState** says why a place is empty and offers the next step.
 
 ## Do's and Don'ts

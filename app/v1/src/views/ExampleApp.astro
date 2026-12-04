@@ -3,13 +3,15 @@
 // how the components sit together.
 import Alert from "design-system/astro/Alert.astro";
 import Badge from "design-system/astro/Badge.astro";
-import Breadcrumbs from "design-system/astro/Breadcrumbs.astro";
+import Band from "design-system/astro/Band.astro";
+import BandStat from "design-system/astro/BandStat.astro";
 import Button from "design-system/astro/Button.astro";
+import Icon from "design-system/astro/Icon.astro";
 import Logo from "design-system/astro/Logo.astro";
 import Nav from "design-system/astro/Nav.astro";
 import Table from "design-system/astro/Table.astro";
+import KitPageHeader from "design-system/astro/PageHeader.astro";
 import Tabs from "design-system/astro/Tabs.astro";
-import TextField from "design-system/astro/TextField.astro";
 import Markdown from "../components/Markdown.astro";
 import PageHeader from "../components/PageHeader.astro";
 import { date, INVOICES, money, STATE } from "../lib/sample";
@@ -21,8 +23,16 @@ const t = {
   cs: {
     nav: ["Přehled", "Faktury", "Nabídky", "Zákazníci"],
     navLabel: "Aplikace Example",
-    crumbs: ["Example", "Faktury"],
+    app: "Fakturace",
+    org: "Example s.r.o.",
+    searchAll: "Hledat",
     title: "Faktury",
+    meta: "5 faktur za listopad · 1 po splatnosti",
+    waiting: "Koncept faktury čeká na kontrolu.",
+    review: "Zkontrolovat",
+    band: "Fakturace v listopadu",
+    view: "Zobrazení",
+    views: ["Seznam", "Po zákaznících"],
     create: "Nová faktura",
     export: "Export",
     stats: [
@@ -43,8 +53,16 @@ const t = {
   en: {
     nav: ["Overview", "Invoices", "Quotes", "Customers"],
     navLabel: "The Example App",
-    crumbs: ["Example", "Invoices"],
+    app: "Invoicing",
+    org: "Example Ltd.",
+    searchAll: "Search",
     title: "Invoices",
+    meta: "5 invoices for November · 1 overdue",
+    waiting: "An invoice draft is waiting for a check.",
+    review: "Review",
+    band: "Invoicing in November",
+    view: "View",
+    views: ["List", "By customer"],
     create: "New invoice",
     export: "Export",
     stats: [
@@ -67,69 +85,65 @@ const icons = ["home-simple", "page", "mail", "group"] as const;
 ---
 <article class="page">
   <PageHeader title={entry.data.title} description={entry.data.description} />
-  <div class="app-frame" id="section-app">
-    <div class="app-frame__side">
-      <Logo size="sm" />
+  <div class="ds-app app-frame" id="section-app">
+    <div class="ds-app__side app-frame__side">
+      <a class="ds-app__mark" href="#section-app">
+        <Logo size="sm" wordmark={false} />
+        <span>
+          <span class="ds-app__name">{t.app}</span>
+          <span class="ds-app__org">{t.org}</span>
+        </span>
+      </a>
+      <label class="ds-app__search">
+        <Icon name="search" size="sm" />
+        <input type="search" placeholder={t.searchAll} aria-label={t.search} />
+      </label>
       <Nav
         label={t.navLabel}
         items={t.nav.map((label, index) => ({ href: "#section-app", label, icon: icons[index], current: index === 1 }))}
       />
     </div>
-    <div class="app-frame__main">
-      <Breadcrumbs items={[{ label: t.crumbs[0] ?? "", href: "#section-app" }, { label: t.crumbs[1] ?? "" }]} locale={locale} />
-      <div class="app-frame__head">
-        <h2 class="ds-type-display">{t.title}</h2>
-        <div class="app-frame__tools">
-          <Button icon="download">{t.export}</Button>
-          <Button variant="primary" icon="plus" data-ds-toast-show={JSON.stringify({ tone: "success", title: locale === "cs" ? "Koncept faktury založen" : "Invoice draft created" })}>{t.create}</Button>
-        </div>
-      </div>
-      <div class="app-frame__stats">
-        {t.stats.map(([label, value]) => (
-          <div class="ds-card stat">
-            <span class="ds-type-meta">{label}</span>
-            <span class="stat__value">{value}</span>
-          </div>
-        ))}
-      </div>
-      <Alert tone="warning" title={t.alert[0]} locale={locale}>
-        <p>{t.alert[1]}</p>
-        <Button slot="actions" size="sm">{t.remind}</Button>
+    <div class="ds-app__main app-frame__main">
+      <KitPageHeader title={t.title} meta={t.meta} help locale={locale} headingLevel={2}>
+        <Button slot="actions" variant="primary" icon="plus" data-ds-toast-show={JSON.stringify({ tone: "success", title: locale === "cs" ? "Koncept faktury založen" : "Invoice draft created" })}>{t.create}</Button>
+      </KitPageHeader>
+      <Alert inline locale={locale}>
+        <p>{t.waiting}</p>
+        <Button slot="actions" size="sm">{t.review}</Button>
       </Alert>
-      <Tabs
-        label={t.tabsLabel}
-        items={[
-          { id: "app-all", label: t.tabs[0] ?? "", badge: String(INVOICES.length) },
-          { id: "app-due", label: t.tabs[1] ?? "" },
-          { id: "app-drafts", label: t.tabs[2] ?? "" },
-        ]}
-      >
-        <div slot="app-all" style="display:grid;gap:var(--ds-space-16)">
-          <div style="max-width:calc(var(--ds-size-dialog-sm) - var(--ds-space-64))">
-            <TextField id="app-search" type="search" label={t.search} placeholder="2026-01…" />
-          </div>
-          <Table id="app-invoices" caption={t.caption} hideCaption interactive>
-            <thead>
-              <tr>
-                {t.cols.map((col, index) => <th scope="col" class={index === 4 ? "ds-table__num" : undefined}>{col}</th>)}
-              </tr>
-            </thead>
-            <tbody>
-              {INVOICES.map((invoice) => (
-                <tr>
-                  <td class="ds-table__nowrap"><code>{invoice.number}</code></td>
-                  <td>{invoice.customer}</td>
-                  <td class="ds-table__nowrap">{date(invoice.due, locale)}</td>
-                  <td><Badge tone={STATE[invoice.state].tone}>{STATE[invoice.state].label[locale]}</Badge></td>
-                  <td class="ds-table__num">{money(invoice.amount, locale)}</td>
-                </tr>
-              ))}
-            </tbody>
-          </Table>
+      <Band label={t.band}>
+        <BandStat lead label={t.stats[2]?.[0] ?? ""} value={t.stats[2]?.[1] ?? ""} />
+        <BandStat tile label={t.stats[0]?.[0] ?? ""} value={t.stats[0]?.[1] ?? ""} />
+        <BandStat tile label={t.stats[1]?.[0] ?? ""} value={t.stats[1]?.[1] ?? ""} />
+      </Band>
+      <section>
+        <div class="ds-section-head">
+          <h2 class="ds-section-head__title">{t.caption}</h2>
+          <fieldset class="ds-chips">
+            <legend class="ds-visually-hidden">{t.tabsLabel}</legend>
+            {t.tabs.map((label, index) => <button type="button" class="ds-chip" aria-pressed={index === 0 ? "true" : "false"}>{label}</button>)}
+          </fieldset>
+          <Tabs label={t.view} variant="segmented" items={[{ id: "app-list", label: t.views[0] ?? "" }, { id: "app-customers", label: t.views[1] ?? "" }]} />
         </div>
-        <p slot="app-due" class="ds-type-body-sm">{t.due}</p>
-        <p slot="app-drafts" class="ds-type-body-sm">{t.drafts}</p>
-      </Tabs>
+        <Table id="app-invoices" caption={t.caption} hideCaption interactive>
+          <thead>
+            <tr>
+              {t.cols.map((col, index) => <th scope="col" class={index === 4 ? "ds-table__num" : undefined}>{col}</th>)}
+            </tr>
+          </thead>
+          <tbody>
+            {INVOICES.map((invoice) => (
+              <tr>
+                <td class="ds-table__nowrap"><code>{invoice.number}</code></td>
+                <td>{invoice.customer}</td>
+                <td class="ds-table__nowrap">{date(invoice.due, locale)}</td>
+                <td><Badge tone={STATE[invoice.state].tone} plain>{STATE[invoice.state].label[locale]}</Badge></td>
+                <td class="ds-table__num">{money(invoice.amount, locale)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </Table>
+      </section>
     </div>
   </div>
   <Markdown entry={entry} />

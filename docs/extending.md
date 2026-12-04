@@ -151,6 +151,24 @@ request keeps the module as it was; an undo is a reviewed revert, never a
 reset. Once merged, release the Organization's design system; its modules take
 the new state by moving their pin ([adoption.md](adoption.md#taking-a-newer-release)).
 
+### From 2.3.0 to 3.0.0
+
+Release 3.0.0 makes Lazurio's own App look the default. Merge it as any
+release: `brand/` stays the Organization's, the rest takes the template's
+side, then `bun run tokens`. What changes for the modules:
+
+- **Every module** on the pin sees the new depth (rings instead of borders),
+  the dark theme Grafit and the fresh status colours as soon as it moves its
+  pin to `#v3.0.0`. Nothing in its own files has to change for that.
+- **An App** takes the frame by adding `class="ds-app"` to the element that
+  holds its column and page, `ds-app__side` to the column, `ds-app__main` to
+  the page, and the mark, search and page head as in the viewer's page App
+  frame. Its own look layer, if it has one, drops the overrides of sizes and
+  shapes the frame now gives (controls, buttons, fields, tables).
+- **A website** changes nothing: outside `.ds-app` the type and the pills stay.
+- An App that draws charts uses `data` and `data-soft` instead of the accent
+  or a signal colour, and a state in a table cell may take `Badge plain`.
+
 ### From 2.2.0 to 2.3.0
 
 Release 2.3.0 moves the App onto the stack profile `content@2027.04` with

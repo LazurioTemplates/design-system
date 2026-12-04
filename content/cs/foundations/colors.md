@@ -23,7 +23,15 @@ Paleta značky má neutrální šedou rampu, jednu akcentní rampu a tři signá
 
 ## Tmavý režim
 
-Tmavý režim není převrácená paleta. Plochy jsou téměř černé, text téměř bílý, akcent světlejší, aby měl kontrast, a hlavní tlačítko je bílé. Režim se řídí zařízením, dokud si člověk nevybere sám; volba je atribut `data-theme` na `<html>`.
+Tmavý režim je Grafit: šedi ve stupních místo skoro černé, takže každá vrstva má vlastní stupeň. Sloupec aplikace je nejtmavší, stránka o stupeň světlejší, karta ještě světlejší, šedá plocha v kartě a vybraný řádek nejsvětlejší. Některé z těch stupňů v paletě značky nejsou; role je jmenují přímo. Text je světlý, akcent světlejší, aby si držel kontrast, a hlavní tlačítko je světlé. Režim se řídí zařízením, dokud si člověk nevybere; volbu nese atribut `data-theme` na `<html>`.
+
+## Data a tmavý pás
+
+Grafy a ukazatele kreslí data barvou `data` na jemném stupni `data-soft`, modrou akcentu: data jsou místo, kde aplikace ukazuje barvu. Tmavý pás (`band`) je jediná velká barevná plocha značky na obrazovce, s dlaždicemi (`band-tile`), hranou (`band-edge`), bílým textem (`band-ink`), světle modrými popisky (`band-ink-muted`) a vlastními barvami dat (`band-data`, `band-data-plan`).
+
+## Signální barvy
+
+Úspěch, varování a chyba hlásí výsledek: smaragdová, medová a malinová, každá se svou jemnou plochou a linkou. Nikdy nezdobí a stav vždy nese i svou ikonu a slovo.
 
 ## Kontrast
 

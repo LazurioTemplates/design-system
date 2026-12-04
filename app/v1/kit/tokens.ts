@@ -80,6 +80,7 @@ export const color = {
     "surface-hover": "#f5f4f3",
     "surface-selected": "#ecebea",
     "surface-raised": "#ffffff",
+    "sidebar": "#f5f4f3",
     "ink": "#090909",
     "ink-muted": "#707070",
     "ink-faint": "#8c8c8c",
@@ -93,55 +94,74 @@ export const color = {
     "action-hover": "#262626",
     "on-action": "#ffffff",
     "focus": "#090909",
-    "danger": "#a72a4b",
+    "danger": "#c33350",
     "danger-soft": "#fff0f2",
-    "danger-line": "#febdc5",
+    "danger-line": "#f6d6de",
     "danger-solid": "#a72a4b",
     "on-danger": "#ffffff",
-    "warning": "#8c5100",
-    "warning-soft": "#fcf4ea",
-    "warning-line": "#eacba8",
-    "success": "#007547",
-    "success-soft": "#edf9f1",
-    "success-line": "#b1ddc4",
+    "warning": "#93600c",
+    "warning-soft": "#fff7dc",
+    "warning-line": "#efdfac",
+    "success": "#087d55",
+    "success-soft": "#e7fbef",
+    "success-line": "#c8efdb",
     "info": "#0b0eb4",
     "info-soft": "#ebf1fe",
-    "info-line": "#a8b9fb"
+    "info-line": "#a8b9fb",
+    "data": "#0d12db",
+    "data-soft": "#d2ddfd",
+    "band": "#0c0c53",
+    "band-tile": "#0c0d72",
+    "band-edge": "#0b0e91",
+    "band-ink": "#ffffff",
+    "band-ink-muted": "#a8b9fb",
+    "band-data": "#7083f7",
+    "band-data-plan": "#0b0eb4"
   },
   "dark": {
-    "bg": "#090909",
-    "surface": "#171717",
-    "surface-muted": "#262626",
-    "surface-hover": "#262626",
-    "surface-selected": "#3d3d3d",
-    "surface-raised": "#262626",
-    "ink": "#fbfaf9",
-    "ink-muted": "#8c8c8c",
-    "ink-faint": "#515151",
+    "bg": "#1e1e1e",
+    "surface": "#252525",
+    "surface-muted": "#2b2b2b",
+    "surface-hover": "#2b2b2b",
+    "surface-selected": "#313131",
+    "surface-raised": "#2b2b2b",
+    "sidebar": "#171717",
+    "ink": "#f0f0f0",
+    "ink-muted": "#a4a4a4",
+    "ink-faint": "#747474",
     "line": "#3d3d3d",
-    "line-strong": "#707070",
+    "line-strong": "#747474",
     "accent": "#7083f7",
     "accent-strong": "#a8b9fb",
     "accent-soft": "#080935",
-    "on-accent": "#090909",
-    "action": "#fbfaf9",
-    "action-hover": "#dddcdb",
-    "on-action": "#090909",
-    "focus": "#fbfaf9",
-    "danger": "#f68d9e",
-    "danger-soft": "#300611",
-    "danger-line": "#6a142c",
+    "on-accent": "#171717",
+    "action": "#f0f0f0",
+    "action-hover": "#cccccc",
+    "on-action": "#171717",
+    "focus": "#f0f0f0",
+    "danger": "#ff9a9e",
+    "danger-soft": "#3c2025",
+    "danger-line": "#92565d",
     "danger-solid": "#f68d9e",
-    "on-danger": "#090909",
-    "warning": "#d9a66a",
-    "warning-soft": "#271300",
-    "warning-line": "#583000",
-    "success": "#77c49c",
-    "success-soft": "#001f10",
-    "success-line": "#004829",
+    "on-danger": "#171717",
+    "warning": "#e9c279",
+    "warning-soft": "#362e1f",
+    "warning-line": "#6b5a36",
+    "success": "#86d7a6",
+    "success-soft": "#163326",
+    "success-line": "#326449",
     "info": "#a8b9fb",
     "info-soft": "#080935",
-    "info-line": "#0c0d72"
+    "info-line": "#0c0d72",
+    "data": "#7083f7",
+    "data-soft": "#0c0c53",
+    "band": "#0c0c53",
+    "band-tile": "#0c0d72",
+    "band-edge": "#0b0e91",
+    "band-ink": "#ffffff",
+    "band-ink-muted": "#a8b9fb",
+    "band-data": "#7083f7",
+    "band-data-plan": "#0b0eb4"
   }
 } as const;
 
@@ -154,6 +174,7 @@ export const colorSource = {
     "surface-hover": "neutral.50",
     "surface-selected": "neutral.100",
     "surface-raised": "neutral.0",
+    "sidebar": "neutral.50",
     "ink": "neutral.950",
     "ink-muted": "neutral.500",
     "ink-faint": "neutral.400",
@@ -167,55 +188,74 @@ export const colorSource = {
     "action-hover": "neutral.800",
     "on-action": "neutral.0",
     "focus": "neutral.950",
-    "danger": "red.600",
-    "danger-soft": "red.50",
-    "danger-line": "red.200",
+    "danger": "#c33350",
+    "danger-soft": "#fff0f2",
+    "danger-line": "#f6d6de",
     "danger-solid": "red.600",
     "on-danger": "neutral.0",
-    "warning": "amber.600",
-    "warning-soft": "amber.50",
-    "warning-line": "amber.200",
-    "success": "green.600",
-    "success-soft": "green.50",
-    "success-line": "green.200",
+    "warning": "#93600c",
+    "warning-soft": "#fff7dc",
+    "warning-line": "#efdfac",
+    "success": "#087d55",
+    "success-soft": "#e7fbef",
+    "success-line": "#c8efdb",
     "info": "accent.600",
     "info-soft": "accent.50",
-    "info-line": "accent.200"
+    "info-line": "accent.200",
+    "data": "accent.500",
+    "data-soft": "accent.100",
+    "band": "accent.900",
+    "band-tile": "accent.800",
+    "band-edge": "accent.700",
+    "band-ink": "neutral.0",
+    "band-ink-muted": "accent.200",
+    "band-data": "accent.300",
+    "band-data-plan": "accent.600"
   },
   "dark": {
-    "bg": "neutral.950",
-    "surface": "neutral.900",
-    "surface-muted": "neutral.800",
-    "surface-hover": "neutral.800",
-    "surface-selected": "neutral.700",
-    "surface-raised": "neutral.800",
-    "ink": "neutral.25",
-    "ink-muted": "neutral.400",
-    "ink-faint": "neutral.600",
-    "line": "neutral.700",
-    "line-strong": "neutral.500",
+    "bg": "#1e1e1e",
+    "surface": "#252525",
+    "surface-muted": "#2b2b2b",
+    "surface-hover": "#2b2b2b",
+    "surface-selected": "#313131",
+    "surface-raised": "#2b2b2b",
+    "sidebar": "#171717",
+    "ink": "#f0f0f0",
+    "ink-muted": "#a4a4a4",
+    "ink-faint": "#747474",
+    "line": "#3d3d3d",
+    "line-strong": "#747474",
     "accent": "accent.300",
     "accent-strong": "accent.200",
     "accent-soft": "accent.950",
-    "on-accent": "neutral.950",
-    "action": "neutral.25",
-    "action-hover": "neutral.200",
-    "on-action": "neutral.950",
-    "focus": "neutral.25",
-    "danger": "red.300",
-    "danger-soft": "red.950",
-    "danger-line": "red.800",
+    "on-accent": "#171717",
+    "action": "#f0f0f0",
+    "action-hover": "#cccccc",
+    "on-action": "#171717",
+    "focus": "#f0f0f0",
+    "danger": "#ff9a9e",
+    "danger-soft": "#3c2025",
+    "danger-line": "#92565d",
     "danger-solid": "red.300",
-    "on-danger": "neutral.950",
-    "warning": "amber.300",
-    "warning-soft": "amber.950",
-    "warning-line": "amber.800",
-    "success": "green.300",
-    "success-soft": "green.950",
-    "success-line": "green.800",
+    "on-danger": "#171717",
+    "warning": "#e9c279",
+    "warning-soft": "#362e1f",
+    "warning-line": "#6b5a36",
+    "success": "#86d7a6",
+    "success-soft": "#163326",
+    "success-line": "#326449",
     "info": "accent.200",
     "info-soft": "accent.950",
-    "info-line": "accent.800"
+    "info-line": "accent.800",
+    "data": "accent.300",
+    "data-soft": "accent.900",
+    "band": "accent.900",
+    "band-tile": "accent.800",
+    "band-edge": "accent.700",
+    "band-ink": "neutral.0",
+    "band-ink-muted": "accent.200",
+    "band-data": "accent.300",
+    "band-data-plan": "accent.600"
   }
 } as const;
 
@@ -244,6 +284,10 @@ export const colorUse = {
   "surface-raised": {
     "cs": "Plovoucí vrstva: nabídky, dialogy, oznámení.",
     "en": "The floating layer: menus, dialogs, toasts."
+  },
+  "sidebar": {
+    "cs": "Levý sloupec aplikace: o stupeň tmavší než stránka.",
+    "en": "The left column of an App: one step darker than the page."
   },
   "ink": {
     "cs": "Text a ikony.",
@@ -352,6 +396,42 @@ export const colorUse = {
   "info-line": {
     "cs": "Okraj informace.",
     "en": "Border of information."
+  },
+  "data": {
+    "cs": "Data v grafu a ukazateli: sloupec, čára, vyplněná část.",
+    "en": "Data in a chart or a meter: a column, a line, the filled part."
+  },
+  "data-soft": {
+    "cs": "Dráha ukazatele a druhá řada dat.",
+    "en": "The track of a meter and a second series of data."
+  },
+  "band": {
+    "cs": "Tmavý pás značky, nejvýš jeden na obrazovce.",
+    "en": "The deep band of the brand, at most one per screen."
+  },
+  "band-tile": {
+    "cs": "Dlaždice uvnitř tmavého pásu.",
+    "en": "A tile inside the deep band."
+  },
+  "band-edge": {
+    "cs": "Hrana dlaždice a osa grafu v tmavém pásu.",
+    "en": "The edge of a tile and the axis of a chart in the deep band."
+  },
+  "band-ink": {
+    "cs": "Text a čísla v tmavém pásu.",
+    "en": "Text and figures in the deep band."
+  },
+  "band-ink-muted": {
+    "cs": "Popisky v tmavém pásu.",
+    "en": "Labels in the deep band."
+  },
+  "band-data": {
+    "cs": "Hotová část dat v tmavém pásu.",
+    "en": "The done part of the data in the deep band."
+  },
+  "band-data-plan": {
+    "cs": "Plánovaná část dat v tmavém pásu.",
+    "en": "The planned part of the data in the deep band."
   }
 } as const;
 
@@ -449,6 +529,30 @@ export const contrastPairs = {
     [
       "info",
       "info-soft"
+    ],
+    [
+      "ink",
+      "sidebar"
+    ],
+    [
+      "ink-muted",
+      "sidebar"
+    ],
+    [
+      "band-ink",
+      "band"
+    ],
+    [
+      "band-ink-muted",
+      "band"
+    ],
+    [
+      "band-ink",
+      "band-tile"
+    ],
+    [
+      "band-ink-muted",
+      "band-tile"
     ]
   ],
   "graphic": [
@@ -495,6 +599,18 @@ export const contrastPairs = {
     [
       "success",
       "surface"
+    ],
+    [
+      "data",
+      "surface"
+    ],
+    [
+      "data",
+      "bg"
+    ],
+    [
+      "band-data",
+      "band"
     ]
   ]
 } as const;
@@ -589,6 +705,62 @@ export const type = {
     "leading": "1.5",
     "weight": "400",
     "tracking": "0"
+  },
+  "app-title": {
+    "font": "heading",
+    "size": "28px",
+    "leading": "1.15",
+    "weight": "600",
+    "tracking": "-0.016em"
+  },
+  "app-heading": {
+    "font": "heading",
+    "size": "17px",
+    "leading": "1.3",
+    "weight": "600",
+    "tracking": "-0.015em"
+  },
+  "app-body": {
+    "font": "text",
+    "size": "13.5px",
+    "leading": "1.45",
+    "weight": "400",
+    "tracking": "-0.011em"
+  },
+  "app-label": {
+    "font": "text",
+    "size": "13.5px",
+    "leading": "1.35",
+    "weight": "500",
+    "tracking": "-0.01em"
+  },
+  "app-nav": {
+    "font": "text",
+    "size": "14.5px",
+    "leading": "1.35",
+    "weight": "400",
+    "tracking": "-0.012em"
+  },
+  "app-meta": {
+    "font": "text",
+    "size": "12.5px",
+    "leading": "1.4",
+    "weight": "400",
+    "tracking": "-0.006em"
+  },
+  "app-value": {
+    "font": "heading",
+    "size": "22px",
+    "leading": "1.15",
+    "weight": "600",
+    "tracking": "-0.016em"
+  },
+  "app-figure": {
+    "font": "heading",
+    "size": "36px",
+    "leading": "1.05",
+    "weight": "600",
+    "tracking": "-0.02em"
   }
 } as const;
 
@@ -620,11 +792,25 @@ export const radius = {
 
 export const shadow = {
   "light": {
-    "float": "0 8px 24px rgba(9, 9, 9, 0.1)",
+    "ring": "0 0 0 1px rgba(9, 9, 9, 0.07)",
+    "control": "0 0 0 0.5px rgba(9, 9, 9, 0.16), 0 1px 1px -1px rgba(9, 9, 9, 0.1), 0 1px 2px 0 rgba(9, 9, 9, 0.05)",
+    "control-hover": "0 0 0 0.5px rgba(9, 9, 9, 0.22), 0 1px 1px -1px rgba(9, 9, 9, 0.12), 0 1px 3px 0 rgba(9, 9, 9, 0.07)",
+    "control-focus": "0 0 0 1px rgba(9, 9, 9, 0.3), 0 1px 2px 0 rgba(9, 9, 9, 0.06)",
+    "raised": "0 1px 2px rgba(9, 9, 9, 0.06), 0 1px 1px rgba(9, 9, 9, 0.03)",
+    "lifted": "0 1px 2px rgba(9, 9, 9, 0.05), 0 6px 16px -4px rgba(9, 9, 9, 0.1)",
+    "inset": "inset 0 1px 2px rgba(9, 9, 9, 0.06)",
+    "float": "0 2px 4px rgba(9, 9, 9, 0.04), 0 12px 24px -6px rgba(9, 9, 9, 0.12), 0 36px 72px -18px rgba(9, 9, 9, 0.28)",
     "overlay": "rgba(9, 9, 9, 0.32)"
   },
   "dark": {
-    "float": "0 8px 24px rgba(0, 0, 0, 0.45)",
+    "ring": "0 0 0 1px rgba(255, 255, 255, 0.09)",
+    "control": "0 0 0 0.5px rgba(255, 255, 255, 0.16), 0 1px 2px 0 rgba(0, 0, 0, 0.35)",
+    "control-hover": "0 0 0 0.5px rgba(255, 255, 255, 0.24), 0 1px 3px 0 rgba(0, 0, 0, 0.4)",
+    "control-focus": "0 0 0 1px rgba(255, 255, 255, 0.4), 0 1px 2px 0 rgba(0, 0, 0, 0.35)",
+    "raised": "0 1px 2px rgba(0, 0, 0, 0.4)",
+    "lifted": "0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 18px -4px rgba(0, 0, 0, 0.45)",
+    "inset": "inset 0 1px 2px rgba(0, 0, 0, 0.35)",
+    "float": "0 2px 4px rgba(0, 0, 0, 0.3), 0 16px 32px -8px rgba(0, 0, 0, 0.5), 0 36px 72px -18px rgba(0, 0, 0, 0.6)",
     "overlay": "rgba(0, 0, 0, 0.6)"
   }
 } as const;
@@ -662,7 +848,16 @@ export const size = {
   "dialog-sm": "420px",
   "dialog-md": "560px",
   "dialog-lg": "720px",
-  "toast": "380px"
+  "toast": "380px",
+  "app-control-sm": "28px",
+  "app-control-md": "32px",
+  "app-control-lg": "36px",
+  "app-nav-item": "32px",
+  "app-row": "46px",
+  "app-mark": "32px",
+  "meter": "4px",
+  "meter-width": "40px",
+  "app-search": "34px"
 } as const;
 
 export const z = {

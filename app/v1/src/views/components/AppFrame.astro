@@ -1,0 +1,89 @@
+---
+import Button from "design-system/astro/Button.astro";
+import Icon from "design-system/astro/Icon.astro";
+import Logo from "design-system/astro/Logo.astro";
+import Nav from "design-system/astro/Nav.astro";
+import KitPageHeader from "design-system/astro/PageHeader.astro";
+import Demo from "../../components/Demo.astro";
+import type { ViewProps } from "../types";
+import Layout from "./Layout.astro";
+
+type Props = ViewProps;
+const props = Astro.props;
+const { locale } = props;
+const t = {
+  cs: { app: "Fakturace", org: "Example s.r.o.", search: "Hledat", nav: ["Přehled", "Faktury", "Zákazníci"], navLabel: "Aplikace", title: "Faktury", meta: "5 faktur · 1 po splatnosti", create: "Nová faktura", section: "Listopad" },
+  en: { app: "Invoicing", org: "Example Ltd.", search: "Search", nav: ["Overview", "Invoices", "Customers"], navLabel: "The App", title: "Invoices", meta: "5 invoices · 1 overdue", create: "New invoice", section: "November" },
+}[locale];
+const icons = ["home-simple", "page", "group"] as const;
+const code = {
+  astro: `
+---
+import Nav from "design-system/astro/Nav.astro";
+import PageHeader from "design-system/astro/PageHeader.astro";
+import Button from "design-system/astro/Button.astro";
+---
+<div class="ds-app">
+  <aside class="ds-app__side">
+    <a class="ds-app__mark" href="/">
+      <img class="ds-app__mark-image" src="/stone.png" alt="" />
+      <span><span class="ds-app__name">${t.app}</span><span class="ds-app__org">${t.org}</span></span>
+    </a>
+    <Nav label="${t.navLabel}" items={items} />
+  </aside>
+  <main class="ds-app__main">
+    <PageHeader title="${t.title}" meta="${t.meta}" help>
+      <Button slot="actions" variant="primary" icon="plus">${t.create}</Button>
+    </PageHeader>
+  </main>
+</div>`,
+  react: `
+import { Button, Nav, PageHeader } from "design-system/react";
+
+<div className="ds-app">
+  <aside className="ds-app__side">
+    <a className="ds-app__mark" href="/">
+      <img className="ds-app__mark-image" src={stone} alt="" />
+      <span><span className="ds-app__name">${t.app}</span><span className="ds-app__org">${t.org}</span></span>
+    </a>
+    <Nav label="${t.navLabel}" items={items} />
+  </aside>
+  <main className="ds-app__main">
+    <PageHeader title="${t.title}" meta="${t.meta}" onHelp={openHelp}
+      actions={<Button variant="primary" icon="plus">${t.create}</Button>} />
+  </main>
+</div>`,
+};
+---
+<Layout {...props} code={code}>
+  <Demo slot="example" locale={locale} layout="stack" single>
+    {
+      () => (
+        <div class="ds-app app-frame app-frame--small">
+          <div class="ds-app__side">
+            <a class="ds-app__mark" href="#example">
+              <Logo size="sm" wordmark={false} />
+              <span>
+                <span class="ds-app__name">{t.app}</span>
+                <span class="ds-app__org">{t.org}</span>
+              </span>
+            </a>
+            <label class="ds-app__search">
+              <Icon name="search" size="sm" />
+              <input type="search" placeholder={t.search} aria-label={t.search} />
+            </label>
+            <Nav label={t.navLabel} items={t.nav.map((label, index) => ({ href: "#example", label, icon: icons[index], current: index === 1 }))} />
+          </div>
+          <div class="ds-app__main">
+            <KitPageHeader title={t.title} meta={t.meta} help locale={locale} headingLevel={2}>
+              <Button slot="actions" variant="primary" icon="plus">{t.create}</Button>
+            </KitPageHeader>
+            <div class="ds-section-head">
+              <h2 class="ds-section-head__title">{t.section}</h2>
+            </div>
+          </div>
+        </div>
+      )
+    }
+  </Demo>
+</Layout>

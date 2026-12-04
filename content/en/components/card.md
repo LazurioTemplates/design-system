@@ -1,6 +1,6 @@
 ---
 title: "Card"
-description: "A white object on paper with a hairline and no shadow. It holds a few facts about one thing, or leads elsewhere as a whole."
+description: "A white object with a hairline ring. It holds a few facts about one thing, or leads elsewhere as a whole; on a grey stage it is lifted."
 do:
   - "Give a card a short title and at most one line of description."
   - "Use a card as a link (`href`) for an overview of pages or records."
@@ -24,3 +24,7 @@ For a group of facts about one thing (a quote, a customer, a summary) or as a si
 ## Accessibility
 
 A card's title is a real heading (`headingLevel`, `h3` by default), so cards can be browsed by heading. A link card is one `<a>` element, so a screen reader reads it once.
+
+## Lifted
+
+`tone="lifted"` lifts a card off a grey stage, such as a column of a board. A card in the page flow keeps only its ring.

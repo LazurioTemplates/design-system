@@ -29,18 +29,20 @@ The sources are `brand/brand.json` (the brand: palette, fonts, radius, logo), `t
 
 ## Layout
 
-- A page is paper (`bg`) with white objects (`surface`) on it, separated by hairlines (`line`).
+- A page is paper (`bg`) with white objects (`surface`) on it, edged by rings.
+- An App sits in the App frame (`.ds-app`): a grey column (`sidebar`) with the module's mark, a search and the navigation, the page beside it with a page head (title, help, one line of state, one primary action). Inside it every component takes the App's density: 32 px controls, 13.5 px text (`app-*` sizes and type roles).
 - Spacing comes only from the `space-*` scale; the token's name is its value in pixels.
 - Breakpoints: sm 640px, md 768px, lg 1024px, xl 1280px. Detect devices by capability (`hover`, `pointer`), never by width or user agent.
 
 ## Elevation & Depth
 
-- Objects in the page flow have a hairline and no shadow. Emphasis is a surface one step darker (`surface-selected`), never a shadow or a coloured fill.
-- The one shadow, `shadow-float`, belongs to the floating layer only: menus, dialogs, toasts, always with a `line` border. The dialog's backdrop is `shadow-overlay`.
+- Depth has three levels and the shadow grows with height: `shadow-raised` for a control above its surface (a switch thumb, the chosen segment), `shadow-lifted` for a white piece on a grey stage (a card on a board), `shadow-float` for the floating layer (menus, dialogs, toasts). The dialog's backdrop is `shadow-overlay`, blurred.
+- The edge of a card, table or band is `shadow-ring`, not a grey border; buttons and fields carry `shadow-control` (firmer on hover, `shadow-control-hover`, and while typing, `shadow-control-focus`). Objects in the page flow have no shadow beyond their ring. Emphasis is a surface one step darker (`surface-selected`), never a coloured fill.
+- The deep band (`band`, tiles `band-tile`) is the brand's one large colour surface, at most once on a screen, for the figure that matters most. Data in charts and meters is `data` on `data-soft`.
 
 ## Shapes
 
-- **Pill** (`rounded.pill`) for what you press or fill: buttons, single-line fields, selects, switches, badges.
+- **Pill** (`rounded.pill`) on a website for what you press or fill (buttons, single-line fields, selects) and everywhere for switches, badges and filter chips. Inside an App (`.ds-app`) buttons, single-line fields and selects are **md** rounded rectangles, as in Lazurio.
 - **xs** for the data tag (`Tag`), the only square control shape; **sm** for icon buttons and navigation items; **md** for cards, dialogs, alerts, multi-line fields and tables; **lg** for large showcase surfaces.
 
 ## Components
@@ -49,13 +51,15 @@ The components exist for Astro (`design-system/astro`) and React (`design-system
 
 - **Button**: primary (one per screen), secondary (default), soft, quiet, danger; sizes sm, md, lg; icon-only buttons need `label`; `busy` while an action runs (the button keeps focus and does not act again).
 - **Form fields**: TextField, TextArea, Select, Checkbox, RadioGroup, Switch. Label above, hint before the control, error after it, connected by `aria-describedby`; optional fields are marked, required ones are not; field text is at least 16 px.
-- **Table**: a wrapper that scrolls sideways and takes focus, a caption, a quiet head, numbers right-aligned with `ds-table__num`, states as badges.
-- **Card**: a white object with a hairline; title, description, body, footer; or a whole-card link.
+- **Table**: a wrapper with a ring that scrolls sideways and takes focus, a caption, a quiet head on the page colour, numbers right-aligned with `ds-table__num`, states as plain badges (`plain`).
+- **Card**: a white object with a ring; title, description, body, footer; or a whole-card link; `tone="lifted"` on a grey stage.
+- **App frame and PageHeader**: `.ds-app` and its parts; `PageHeader` with title, `meta`, help and actions; `.ds-section-head` for a section with its filters.
+- **Band and BandStat**: the deep band with one `lead` figure and `tile` figures. **Meter**: a share in the data colour with its number. **Filter chips** (`.ds-chip` in a `fieldset.ds-chips`) and **segmented tabs** (`Tabs variant="segmented"`).
 - **Dialog**: the native modal `<dialog>`; title asks the question, the action button names the action, primary last.
 - **Navigation**: `Nav` (vertical or horizontal; the current page is `surface-selected`, never colour) and `Breadcrumbs`.
-- **Tabs**: views of one thing; arrows move and select; tabs never animate.
+- **Tabs**: views of one thing; arrows move and select; tabs never animate; `variant="segmented"` for two to four views of a list.
 - **Badge** reports a state with colour, icon and word; **Tag** labels data.
-- **Alert** reports a result in the page and stays; **Toast** confirms what just happened and leaves after six seconds (errors stay).
+- **Alert** reports a result in the page and stays (`inline` for one line with its action, such as changes waiting to be published); **Toast** confirms what just happened and leaves after six seconds (errors stay).
 - **EmptyState** says why a place is empty and offers the next step.
 
 ## Do's and Don'ts

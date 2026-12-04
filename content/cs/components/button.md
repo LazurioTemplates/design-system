@@ -1,6 +1,6 @@
 ---
 title: "Tlačítko"
-description: "Spustí akci. Pilulka; hlavní akce je černá ve světlém a bílá v tmavém režimu."
+description: "Spouští akci. Na webu pilulka, v aplikaci zaoblený obdélník, s vlasovým prstencem; hlavní akce je ve světlém režimu černá, v tmavém světlá."
 do:
   - "Na obrazovce nechte nejvýš jedno hlavní tlačítko."
   - "Pojmenujte akci slovesem a výsledkem („Odeslat fakturu“)."

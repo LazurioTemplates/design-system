@@ -1,11 +1,15 @@
-/* Buttons are pills. One primary action per screen: black in light, white in
- * dark. The icon button is a square, so it is never mistaken for a status. */
+/* Buttons carry a hairline ring and a soft drop instead of a border. On a
+ * website they are pills; inside an App (.ds-app) they are rounded rectangles,
+ * as in Lazurio itself. One primary action per screen: black in light, light
+ * in dark. The icon button is a square, so it is never mistaken for a status. */
 
 .ds-button {
   --_bg: var(--ds-color-surface);
   --_fg: var(--ds-color-ink);
-  --_border: var(--ds-color-line-strong);
-  --_bg-hover: var(--ds-color-surface-hover);
+  --_ring: var(--ds-shadow-control);
+  --_ring-hover: var(--ds-shadow-control-hover);
+  --_bg-hover: var(--ds-color-surface);
+  --_radius: var(--ds-radius-pill);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -13,9 +17,10 @@
   min-height: var(--ds-size-control-md);
   margin: 0;
   padding: 0 var(--ds-space-20);
-  border: var(--ds-size-border) solid var(--_border);
-  border-radius: var(--ds-radius-pill);
+  border: 0;
+  border-radius: var(--_radius);
   background: var(--_bg);
+  box-shadow: var(--_ring);
   color: var(--_fg);
   font-family: var(--ds-type-label-font);
   font-size: var(--ds-type-label-size);
@@ -28,7 +33,7 @@
   user-select: none;
   transition:
     background-color var(--ds-duration-fast) var(--ds-ease-standard),
-    border-color var(--ds-duration-fast) var(--ds-ease-standard),
+    box-shadow var(--ds-duration-fast) var(--ds-ease-standard),
     color var(--ds-duration-fast) var(--ds-ease-standard),
     transform var(--ds-duration-press) var(--ds-ease-out);
 }
@@ -36,26 +41,30 @@
 .ds-button--primary {
   --_bg: var(--ds-color-action);
   --_fg: var(--ds-color-on-action);
-  --_border: var(--ds-color-action);
+  --_ring: none;
+  --_ring-hover: none;
   --_bg-hover: var(--ds-color-action-hover);
 }
 
 .ds-button--soft {
   --_bg: var(--ds-color-surface-muted);
-  --_border: var(--ds-color-surface-muted);
+  --_ring: none;
+  --_ring-hover: none;
   --_bg-hover: var(--ds-color-surface-selected);
 }
 
 .ds-button--quiet {
   --_bg: transparent;
-  --_border: transparent;
+  --_ring: none;
+  --_ring-hover: none;
   --_bg-hover: var(--ds-color-surface-hover);
 }
 
 .ds-button--danger {
   --_bg: var(--ds-color-danger-solid);
   --_fg: var(--ds-color-on-danger);
-  --_border: var(--ds-color-danger-solid);
+  --_ring: none;
+  --_ring-hover: none;
   --_bg-hover: var(--ds-color-danger-solid);
 }
 
@@ -93,6 +102,7 @@
 @media (hover: hover) and (pointer: fine) {
   .ds-button:hover:not(:disabled, [aria-disabled="true"]) {
     background: var(--_bg-hover);
+    box-shadow: var(--_ring-hover);
   }
 
   .ds-button--danger:hover:not(:disabled, [aria-disabled="true"]) {

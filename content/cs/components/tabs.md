@@ -20,3 +20,7 @@ Záložky se nehýbou: lidé je přepínají často a pohyb by je zdržoval.
 ## Přístupnost
 
 Seznam záložek má roli `tablist`, záložky `tab` s `aria-selected` a `aria-controls`, panely `tabpanel` s `aria-labelledby`. Skryté panely mají atribut `hidden`.
+
+## Segmentový přepínač
+
+`variant="segmented"` nakreslí dva až čtyři pohledy na tentýž seznam (Board, Seznam) jako malou zapuštěnou dráhu s vybraným segmentem nad ní. Filtry, které seznam zužují, jsou pilulky, ne záložky.

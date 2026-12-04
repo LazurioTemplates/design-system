@@ -1,0 +1,44 @@
+---
+import Meter from "design-system/astro/Meter.astro";
+import Demo from "../../components/Demo.astro";
+import type { ViewProps } from "../types";
+import Layout from "./Layout.astro";
+
+type Props = ViewProps;
+const props = Astro.props;
+const { locale } = props;
+const t = {
+  cs: { probability: "Pravděpodobnost", conversion: "Konverze", three: "3 vyhrané z 5" },
+  en: { probability: "Probability", conversion: "Conversion", three: "3 won of 5" },
+}[locale];
+const code = {
+  astro: `
+---
+import Meter from "design-system/astro/Meter.astro";
+---
+<Meter value={25} label="${t.probability}" />
+<Meter value={60} label="${t.conversion}" text="${t.three}" block />`,
+  react: `
+import { Meter } from "design-system/react";
+
+<Meter value={25} label="${t.probability}" />
+<Meter value={60} label="${t.conversion}" text="${t.three}" block />`,
+};
+---
+<Layout {...props} code={code}>
+  <Demo slot="example" locale={locale} layout="stack">
+    {
+      () => (
+        <>
+          <div class="stage__row">
+            <Meter value={10} label={t.probability} />
+            <Meter value={25} label={t.probability} />
+            <Meter value={50} label={t.probability} />
+            <Meter value={75} label={t.probability} />
+          </div>
+          <Meter value={60} label={t.conversion} text={t.three} block />
+        </>
+      )
+    }
+  </Demo>
+</Layout>

@@ -1,4 +1,5 @@
 import { type KeyboardEvent, type ReactNode, useRef, useState } from "react";
+import { cx } from "../core/classes";
 import { nextTab } from "../core/tabs";
 import type { TabItem } from "../core/types";
 
@@ -12,9 +13,19 @@ export type TabsProps = {
   selected?: string;
   defaultSelected?: string;
   onSelect?: (id: string) => void;
+  /** Segmented: two to four views of the same list, as a small inset track. */
+  variant?: "line" | "segmented";
 };
 
-export function Tabs({ label, items, panels, selected, defaultSelected, onSelect }: TabsProps) {
+export function Tabs({
+  label,
+  items,
+  panels,
+  selected,
+  defaultSelected,
+  onSelect,
+  variant = "line",
+}: TabsProps) {
   const [own, setOwn] = useState(defaultSelected ?? items[0]?.id);
   const current = selected ?? own;
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -31,7 +42,7 @@ export function Tabs({ label, items, panels, selected, defaultSelected, onSelect
     refs.current[next]?.focus();
   };
   return (
-    <div className="ds-tabs" data-ds-tabs="">
+    <div className={cx("ds-tabs", variant === "segmented" && "ds-tabs--segmented")} data-ds-tabs="">
       <div className="ds-tabs__list" role="tablist" aria-label={label}>
         {items.map((item, index) => {
           const isSelected = item.id === current;

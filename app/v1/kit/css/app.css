@@ -1,0 +1,279 @@
+/* The frame of an App in Lazurio's own look: a grey left column with the
+ * module's mark, a search and the navigation, and the page beside it. Inside
+ * .ds-app every component takes the product density of Lazurio: 32 px
+ * controls, 13.5 px text, rounded-rectangle buttons and fields. A website
+ * does not use .ds-app and keeps the larger type and the pills. */
+
+.ds-app {
+  --ds-size-control-sm: var(--ds-size-app-control-sm);
+  --ds-size-control-md: var(--ds-size-app-control-md);
+  --ds-size-control-lg: var(--ds-size-app-control-lg);
+  --ds-type-body-size: var(--ds-type-app-body-size);
+  --ds-type-body-leading: var(--ds-type-app-body-leading);
+  --ds-type-body-sm-size: var(--ds-type-app-body-size);
+  --ds-type-body-sm-leading: var(--ds-type-app-body-leading);
+  --ds-type-label-size: var(--ds-type-app-label-size);
+  --ds-type-label-weight: var(--ds-type-app-label-weight);
+  --ds-type-label-leading: var(--ds-type-app-label-leading);
+  --ds-type-nav-size: var(--ds-type-app-nav-size);
+  --ds-type-nav-weight: var(--ds-type-app-nav-weight);
+  --ds-type-nav-leading: var(--ds-type-app-nav-leading);
+  --ds-type-meta-size: var(--ds-type-app-meta-size);
+  --ds-type-meta-leading: var(--ds-type-app-meta-leading);
+  --ds-type-status-size: var(--ds-type-app-meta-size);
+  --ds-type-title-size: var(--ds-type-app-heading-size);
+  --ds-type-title-leading: var(--ds-type-app-heading-leading);
+  display: grid;
+  grid-template-columns: var(--ds-size-sidebar) minmax(0, 1fr);
+  min-height: 100dvh;
+  background: var(--ds-color-bg);
+  color: var(--ds-color-ink);
+  font-family: var(--ds-type-app-body-font);
+  font-size: var(--ds-type-app-body-size);
+  line-height: var(--ds-type-app-body-leading);
+  letter-spacing: var(--ds-type-app-body-tracking);
+}
+
+.ds-app .ds-button,
+.ds-app .ds-input,
+.ds-app .ds-select {
+  --_radius: var(--ds-radius-md);
+}
+
+.ds-app .ds-button {
+  padding-inline: var(--ds-space-12);
+}
+
+.ds-app .ds-input,
+.ds-app .ds-select {
+  padding-inline: var(--ds-space-12);
+}
+
+.ds-app .ds-nav__link {
+  min-height: var(--ds-size-app-nav-item);
+  padding: 0 var(--ds-space-12);
+  border-radius: var(--ds-radius-sm);
+}
+
+.ds-app .ds-card {
+  padding: var(--ds-space-16) var(--ds-space-20);
+}
+
+.ds-app .ds-table th,
+.ds-app .ds-table td {
+  padding: var(--ds-space-8) var(--ds-space-16);
+}
+
+.ds-app .ds-table td {
+  height: var(--ds-size-app-row);
+}
+
+/* The left column */
+.ds-app__side {
+  position: sticky;
+  inset-block-start: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-12);
+  height: 100dvh;
+  padding: var(--ds-space-20) var(--ds-space-12) var(--ds-space-12);
+  overflow-y: auto;
+  border-inline-end: var(--ds-size-border) solid var(--ds-color-line);
+  background: var(--ds-color-sidebar);
+  scrollbar-width: thin;
+}
+
+.ds-app__mark {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-12);
+  min-width: 0;
+  padding: var(--ds-space-2) var(--ds-space-8);
+  color: inherit;
+  text-decoration: none;
+}
+
+.ds-app__mark-image {
+  flex: none;
+  width: var(--ds-size-app-mark);
+  height: var(--ds-size-app-mark);
+  object-fit: contain;
+}
+
+.ds-app__name {
+  display: block;
+  overflow: hidden;
+  font-size: var(--ds-type-app-nav-size);
+  font-weight: var(--ds-type-label-weight);
+  line-height: var(--ds-type-app-label-leading);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ds-app__org {
+  display: block;
+  overflow: hidden;
+  color: var(--ds-color-ink-muted);
+  font-size: var(--ds-type-app-meta-size);
+  line-height: var(--ds-type-app-meta-leading);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ds-app__search {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-8);
+  min-height: var(--ds-size-app-search);
+  padding: 0 var(--ds-space-12);
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-color-surface-selected);
+  color: var(--ds-color-ink-muted);
+}
+
+.ds-app__search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ds-color-ink);
+  font: inherit;
+  font-size: var(--ds-type-app-nav-size);
+  outline: none;
+}
+
+.ds-app__search input::placeholder {
+  color: var(--ds-color-ink-muted);
+}
+
+.ds-app__search:focus-within {
+  box-shadow: var(--ds-shadow-control-focus);
+}
+
+.ds-app__foot {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-8);
+  margin-block-start: auto;
+  padding: var(--ds-space-4) var(--ds-space-8);
+}
+
+/* The page beside it */
+.ds-app__main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-20);
+  min-width: 0;
+  padding: var(--ds-space-28) var(--ds-space-40) var(--ds-space-40);
+}
+
+/* The head of a page: the title with a help button, one line of state under
+ * it, and at most one primary action on the right. */
+.ds-page-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--ds-space-12);
+}
+
+.ds-page-head__text {
+  flex: 1;
+  min-width: 0;
+}
+
+.ds-page-head__title {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-8);
+  margin: 0;
+  font-family: var(--ds-type-app-title-font);
+  font-size: var(--ds-type-app-title-size);
+  font-weight: var(--ds-type-app-title-weight);
+  line-height: var(--ds-type-app-title-leading);
+  letter-spacing: var(--ds-type-app-title-tracking);
+}
+
+.ds-page-head__help {
+  display: inline-grid;
+  place-items: center;
+  width: var(--ds-size-icon-lg);
+  height: var(--ds-size-icon-lg);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--ds-radius-pill);
+  background: transparent;
+  color: var(--ds-color-ink-faint);
+  cursor: pointer;
+}
+
+.ds-page-head__meta {
+  margin: var(--ds-space-4) 0 0;
+  color: var(--ds-color-ink-muted);
+  font-size: var(--ds-type-app-label-size);
+  line-height: var(--ds-type-app-label-leading);
+}
+
+.ds-page-head__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ds-space-8);
+}
+
+/* A section of a page: a heading and, on the right, its filters. */
+.ds-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ds-space-8) var(--ds-space-12);
+  margin-block-end: var(--ds-space-12);
+}
+
+.ds-section-head__title {
+  flex: 1 0 auto;
+  margin: 0;
+  font-family: var(--ds-type-app-heading-font);
+  font-size: var(--ds-type-app-heading-size);
+  font-weight: var(--ds-type-app-heading-weight);
+  line-height: var(--ds-type-app-heading-leading);
+  letter-spacing: var(--ds-type-app-heading-tracking);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ds-page-head__help:hover {
+    background: var(--ds-color-surface-hover);
+    color: var(--ds-color-ink);
+  }
+}
+
+/* On a narrow screen the column becomes a bar above the page and the
+ * navigation scrolls sideways. */
+@media (max-width: 1023.98px) {
+  .ds-app {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ds-app__side {
+    position: static;
+    height: auto;
+    padding: var(--ds-space-12);
+    border-inline-end: 0;
+    border-block-end: var(--ds-size-border) solid var(--ds-color-line);
+  }
+
+  .ds-app__side .ds-nav__list {
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .ds-app__side .ds-nav__title,
+  .ds-app__foot {
+    display: none;
+  }
+
+  .ds-app__main {
+    padding: var(--ds-space-20) var(--ds-space-16) var(--ds-space-32);
+  }
+}

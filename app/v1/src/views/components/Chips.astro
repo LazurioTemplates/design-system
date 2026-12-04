@@ -1,0 +1,52 @@
+---
+import Tabs from "design-system/astro/Tabs.astro";
+import Demo from "../../components/Demo.astro";
+import type { ViewProps } from "../types";
+import Layout from "./Layout.astro";
+
+type Props = ViewProps;
+const props = Astro.props;
+const { locale } = props;
+const t = {
+  cs: { legend: "Obchodník", all: "Všichni", people: ["Jana Ukázková", "Petr Vzorný"], view: "Zobrazení", board: "Board", list: "Seznam" },
+  en: { legend: "Salesperson", all: "Everyone", people: ["Jana Example", "Peter Sample"], view: "View", board: "Board", list: "List" },
+}[locale];
+const code = {
+  astro: `
+<fieldset class="ds-chips">
+  <legend class="ds-visually-hidden">${t.legend}</legend>
+  <button type="button" class="ds-chip" aria-pressed="true">${t.all}</button>
+  <button type="button" class="ds-chip" aria-pressed="false">${t.people[0]}</button>
+</fieldset>`,
+  react: `
+<fieldset className="ds-chips">
+  <legend className="ds-visually-hidden">${t.legend}</legend>
+  {people.map((person) => (
+    <button key={person.id} type="button" className="ds-chip"
+      aria-pressed={owner === person.id} onClick={() => setOwner(person.id)}>
+      {person.name}
+    </button>
+  ))}
+</fieldset>`,
+};
+---
+<Layout {...props} code={code}>
+  <Demo slot="example" locale={locale} layout="stack">
+    {
+      (theme: string) => (
+        <>
+          <fieldset class="ds-chips">
+            <legend class="ds-visually-hidden">{t.legend}</legend>
+            <button type="button" class="ds-chip" aria-pressed="true">{t.all}</button>
+            {t.people.map((person) => <button type="button" class="ds-chip" aria-pressed="false">{person}</button>)}
+          </fieldset>
+          <Tabs
+            label={t.view}
+            variant="segmented"
+            items={[{ id: `board-${theme}`, label: t.board }, { id: `list-${theme}`, label: t.list }]}
+          />
+        </>
+      )
+    }
+  </Demo>
+</Layout>

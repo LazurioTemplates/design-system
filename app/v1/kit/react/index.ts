@@ -3,6 +3,7 @@
 export * from "../core/index";
 export { Alert, type AlertProps } from "./Alert";
 export { Badge, type BadgeProps, Tag } from "./Badge";
+export { Band, type BandProps, BandStat, type BandStatProps } from "./Band";
 export { Button, type ButtonProps } from "./Button";
 export { Card, type CardProps } from "./Card";
 export { Dialog, type DialogProps } from "./Dialog";
@@ -23,7 +24,9 @@ export {
 } from "./fields";
 export { Icon, type IconProps } from "./Icon";
 export { Logo, type LogoProps } from "./Logo";
+export { Meter, type MeterProps } from "./Meter";
 export { Breadcrumbs, type BreadcrumbsProps, Nav, type NavProps } from "./navigation";
+export { PageHeader, type PageHeaderProps } from "./PageHeader";
 export { Table, type TableProps } from "./Table";
 export { Tabs, type TabsProps } from "./Tabs";
 export { Toast, type ToastProps, ToastRegion, useToasts } from "./Toast";

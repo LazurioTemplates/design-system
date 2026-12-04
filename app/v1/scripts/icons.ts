@@ -25,6 +25,7 @@ export const ICONS = [
   "folder",
   "group",
   "half-moon",
+  "help-circle",
   "home-simple",
   "info-circle",
   "language",

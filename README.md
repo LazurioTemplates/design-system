@@ -1,7 +1,9 @@
 # Design system
 
 The design system of **Example**, an invented company, in the look of
-Lazurio: white and paper surfaces, hairlines, black pill buttons and one
+Lazurio: white and paper surfaces, hairline rings, depth in three levels,
+black buttons, one accent and Lazurio's own App frame. Inside an App the
+buttons and fields are rounded rectangles, on a website they are pills; one
 accent. It holds the principles, the tokens for the light and the dark theme,
 a library of components for Astro and React, icons, illustrations and the
 self-hosted fonts, and a viewer App that shows every page in Czech and
@@ -21,7 +23,7 @@ creates a private module of that Organization and merges a release of this
 repository into it, so that later releases arrive as ordinary merges. Nothing
 is installed or published without the person's instruction.
 
-- Release **2.3.0** (see [`CHANGELOG.md`](CHANGELOG.md)); releases are
+- Release **3.0.0** (see [`CHANGELOG.md`](CHANGELOG.md)); releases are
   annotated tags `v<semver>` with a GitHub Release.
 - App generation `app/v1`: no data of its own; the content is Markdown and
   JSON in Git.
@@ -57,7 +59,7 @@ repository. A website, a knowledge base, an App or presentations add it as a
 Git dependency on a released tag and import from it:
 
 ```json
-"design-system": "github:LazurioTemplates/design-system#v2.3.0"
+"design-system": "github:LazurioTemplates/design-system#v3.0.0"
 ```
 
 ```ts

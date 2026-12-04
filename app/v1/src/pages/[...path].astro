@@ -5,11 +5,15 @@ import Shell from "../layouts/Shell.astro";
 import { allPages } from "../lib/pages";
 import { href, type Locale, LOCALES, type Page } from "../lib/site";
 import Alert from "../views/components/Alert.astro";
+import AppFrame from "../views/components/AppFrame.astro";
 import Badge from "../views/components/Badge.astro";
+import Band from "../views/components/Band.astro";
 import Button from "../views/components/Button.astro";
 import Card from "../views/components/Card.astro";
+import Chips from "../views/components/Chips.astro";
 import Dialog from "../views/components/Dialog.astro";
 import EmptyState from "../views/components/EmptyState.astro";
+import Meter from "../views/components/Meter.astro";
 import Form from "../views/components/Form.astro";
 import Navigation from "../views/components/Navigation.astro";
 import Table from "../views/components/Table.astro";
@@ -52,6 +56,7 @@ const VIEWS = {
   "foundations/icons": Icons,
   "foundations/illustrations": Illustrations,
   components: ComponentsIndex,
+  "components/app-frame": AppFrame,
   "components/button": Button,
   "components/form": Form,
   "components/table": Table,
@@ -59,8 +64,11 @@ const VIEWS = {
   "components/dialog": Dialog,
   "components/navigation": Navigation,
   "components/tabs": Tabs,
+  "components/chips": Chips,
   "components/badge": Badge,
   "components/alert": Alert,
+  "components/band": Band,
+  "components/meter": Meter,
   "components/toast": Toast,
   "components/empty-state": EmptyState,
   "examples/app": ExampleApp,

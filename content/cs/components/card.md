@@ -1,6 +1,6 @@
 ---
 title: "Karta"
-description: "Bílý objekt na papíře s vlasovou linkou a bez stínu. Drží několik údajů o jedné věci, nebo celá vede jinam."
+description: "Bílý objekt s vlasovým prstencem. Nese pár údajů o jedné věci, nebo celý vede jinam; na šedém jevišti je zvednutý."
 do:
   - "Dejte kartě krátký nadpis a nanejvýš jeden řádek popisu."
   - "Kartu jako odkaz (`href`) použijte pro přehled stránek nebo záznamů."
@@ -24,3 +24,7 @@ Pro skupinu údajů o jedné věci (nabídka, zákazník, souhrn) nebo pro rozce
 ## Přístupnost
 
 Nadpis karty je skutečný nadpis (`headingLevel`, výchozí `h3`), aby šly karty procházet po nadpisech. Karta-odkaz je jeden prvek `<a>`, takže ji čtečka přečte jednou.
+
+## Zvednutá
+
+`tone="lifted"` zvedne kartu nad šedé jeviště, třeba sloupec boardu. Karta v toku stránky má jen svůj prstenec.

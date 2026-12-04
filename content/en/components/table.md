@@ -27,3 +27,7 @@ A sortable column has a `ds-table__sort` button in its header, and the sorted co
 ## Variants
 
 Default, compact (`density="compact"`) for dense overviews, and interactive (`interactive`), whose rows react to the pointer when they open a detail.
+
+## In a card
+
+The table sits in a card with a ring and its head on the page colour. A title row with the count may stand above the table inside the same card; states in cells are plain badges.

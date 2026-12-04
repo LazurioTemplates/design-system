@@ -8,7 +8,8 @@ export type CardProps = {
   description?: ReactNode;
   /** The whole card is one link; then it holds no other control. */
   href?: string;
-  tone?: "default" | "muted";
+  /** Lifted: a card on a grey stage, such as a column of a board. */
+  tone?: "default" | "muted" | "lifted";
   headingLevel?: HeadingLevel;
   footer?: ReactNode;
   children?: ReactNode;
@@ -29,6 +30,7 @@ export function Card({
   const classes = cx(
     "ds-card",
     tone === "muted" && "ds-card--muted",
+    tone === "lifted" && "ds-card--lifted",
     href !== undefined && "ds-card--link",
     className,
   );

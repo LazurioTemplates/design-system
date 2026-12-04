@@ -1,13 +1,14 @@
-/* Tables: hairlines between rows, a quiet head, numbers right-aligned in
- * tabular figures. The wrapper scrolls on a narrow screen and takes focus so
- * the keyboard can scroll it too. */
+/* Tables sit in a card with a hairline ring: hairlines between rows, a quiet
+ * head on the page colour, numbers right-aligned in tabular figures. The
+ * wrapper scrolls on a narrow screen and takes focus so the keyboard can
+ * scroll it too. */
 
 .ds-table-wrap {
   max-width: 100%;
   overflow-x: auto;
-  border: var(--ds-size-border) solid var(--ds-color-line);
   border-radius: var(--ds-radius-md);
   background: var(--ds-color-surface);
+  box-shadow: var(--ds-shadow-ring);
   overscroll-behavior-x: contain;
 }
 
@@ -38,7 +39,7 @@
 }
 
 .ds-table thead th {
-  background: var(--ds-color-surface-muted);
+  background: var(--ds-color-bg);
   color: var(--ds-color-ink-muted);
   font-size: var(--ds-type-meta-size);
   font-weight: var(--ds-type-label-weight);

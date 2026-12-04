@@ -1,0 +1,20 @@
+---
+import { cx } from "../core/classes";
+
+interface Props {
+  /** The share, 0 to 100. */
+  value: number;
+  /** What the meter measures, for screen readers. */
+  label: string;
+  /** The number printed beside it; "<value> %" by default, false for none. */
+  text?: string | false;
+  /** Fill the width of its container. */
+  block?: boolean;
+  class?: string;
+}
+
+const { value, label, text, block, class: className } = Astro.props;
+const share = Math.max(0, Math.min(100, value));
+const shown = text === false ? null : (text ?? `${Math.round(share)} %`);
+---
+<span class={cx("ds-meter", block && "ds-meter--block", className)}><span class="ds-meter__track" aria-hidden="true"><span class="ds-meter__fill" style={`width:${share}%`}></span></span><span class="ds-visually-hidden">{`${label}: `}</span>{shown ?? <span class="ds-visually-hidden">{`${Math.round(share)} %`}</span>}</span>

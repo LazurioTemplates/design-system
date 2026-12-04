@@ -8,15 +8,24 @@ export type BadgeProps = {
   tone?: Tone;
   /** The tone's icon by default; another icon, or false for none (neutral and accent have none). */
   icon?: IconName | false;
+  /** The coloured word and icon without a fill, for a table cell or a card. */
+  plain?: boolean;
   children: ReactNode;
   className?: string;
 };
 
 /** A state: colour, icon and word together. */
-export function Badge({ tone = "neutral", icon, children, className }: BadgeProps) {
+export function Badge({ tone = "neutral", icon, plain, children, className }: BadgeProps) {
   const name = icon === false ? null : (icon ?? TONE_ICON[tone]);
   return (
-    <span className={cx("ds-badge", tone !== "neutral" && `ds-badge--${tone}`, className)}>
+    <span
+      className={cx(
+        "ds-badge",
+        tone !== "neutral" && `ds-badge--${tone}`,
+        plain && "ds-badge--plain",
+        className,
+      )}
+    >
       {name ? <Icon name={name} size="sm" /> : null}
       {children}
     </span>

@@ -1,0 +1,51 @@
+/* Filter chips narrow a list to one value at a time (all, or one person).
+ * The chosen chip is filled with the action colour; the others are outlined.
+ * Group the chips in a fieldset with a visually hidden legend; use a button
+ * with aria-pressed for each chip, or a link with aria-current when each chip
+ * is its own address. */
+
+.ds-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-space-4);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.ds-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-space-4);
+  min-height: var(--ds-size-control-sm);
+  margin: 0;
+  padding: 0 var(--ds-space-12);
+  border: 0;
+  border-radius: var(--ds-radius-pill);
+  background: transparent;
+  box-shadow: inset 0 0 0 var(--ds-size-border) var(--ds-color-line);
+  color: var(--ds-color-ink);
+  font-family: var(--ds-type-label-font);
+  text-decoration: none;
+  font-size: var(--ds-type-meta-size);
+  font-weight: var(--ds-type-label-weight);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--ds-duration-fast) var(--ds-ease-standard),
+    box-shadow var(--ds-duration-fast) var(--ds-ease-standard);
+}
+
+.ds-chip[aria-pressed="true"],
+.ds-chip[aria-current="page"] {
+  background: var(--ds-color-action);
+  box-shadow: none;
+  color: var(--ds-color-on-action);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ds-chip:hover:not([aria-pressed="true"], [aria-current="page"]) {
+    box-shadow: inset 0 0 0 var(--ds-size-border) var(--ds-color-line-strong);
+  }
+}

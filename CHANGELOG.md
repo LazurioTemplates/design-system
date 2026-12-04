@@ -6,6 +6,57 @@ The dated entries below (`YYYYMMDD`) come from before the template.
 
 ## Unreleased
 
+## 3.0.0 — 2026-12-04
+
+The design system takes Lazurio's own App look as its default: the frame of
+an App, depth in three levels, the deep band, the data colours, the dark
+theme Grafit and the fresh status palette. The App stays generation `app/v1`
+on the stack profile `content@2027.04`. This is a major release: the dark
+theme and the status colours change for everyone, and an App takes the new
+frame by adding `.ds-app` to its own markup
+([From 2.3.0 to 3.0.0](docs/extending.md#from-230-to-300)).
+
+### What people see
+
+- **An App looks like Lazurio.** `.ds-app` is the frame of an App: a grey
+  column with the module's mark, a search and the navigation, the page beside
+  it and a page head (`PageHeader`) with the title, its help, one line of
+  state and one action. Inside it controls are 32 px high, text is 13.5 px
+  and buttons and fields are rounded rectangles; a website keeps its larger
+  type and the pills.
+- **Depth in three levels.** Buttons and fields carry a hairline ring and a
+  soft drop instead of a border, firmer on hover and while typing; cards,
+  tables and bands have a ring; a card on a grey stage can be lifted
+  (`Card tone="lifted"`); menus, dialogs and toasts float with Lazurio's
+  floating shadow.
+- **Colour with a meaning.** The deep band (`Band`, `BandStat`) is the
+  brand's one large colour surface on a screen; data in charts and meters is
+  the accent's blue (`data`, `data-soft`, `Meter`). Success, warning and error
+  are the fresh palette: emerald, honey and raspberry.
+- **The dark theme Grafit.** Stepped greys instead of near-black: the column,
+  the page, a card and a selected row each have a step of their own.
+- **New components and variants**, in Astro and React with the same props:
+  `PageHeader`, `Band`, `BandStat`, `Meter`; `Badge plain`, `Alert inline`,
+  `Tabs variant="segmented"`, filter chips (`.ds-chip`), the App frame's
+  classes (`.ds-app__*`, `.ds-section-head`). The icon `help-circle` from
+  Iconoir. New viewer pages: App frame, Deep band, Meter, Filter chips; the
+  example App screen uses the new frame.
+
+### For whoever takes it
+
+- New colour roles: `sidebar`, `data`, `data-soft`, `band`, `band-tile`,
+  `band-edge`, `band-ink`, `band-ink-muted`, `band-data`, `band-data-plan`.
+  New shadows: `ring`, `control`, `control-hover`, `control-focus`, `raised`,
+  `lifted`, `inset`; `float` is now Lazurio's floating shadow. New sizes and
+  type roles `app-*`, `meter`, `meter-width`. Every role pair passes the WCAG
+  contrast test in both themes.
+- An Organization with its own `brand/` keeps its palette; the new roles
+  point to its accent and neutral ramps, and the dark roles of Grafit and the
+  status colours are values of the template's `tokens/tokens.json`. An
+  Organization that wants its own overrides sets them in `brand.roles`.
+- An App adds `class="ds-app"` (and the `ds-app__*` parts) to its frame to
+  take the App's density and shapes. Nothing changes for a website.
+
 ## 2.3.0 — 2026-11-30
 
 ### For whoever runs it
