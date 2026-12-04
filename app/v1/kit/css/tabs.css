@@ -68,3 +68,31 @@
 .ds-tabs__panel[hidden] {
   display: none;
 }
+
+/* Segmented: two to four views of the same list (Board / List), drawn as a
+ * small inset track with the chosen segment raised on it. */
+.ds-tabs--segmented .ds-tabs__list {
+  display: inline-flex;
+  gap: var(--ds-space-2);
+  padding: var(--ds-space-2);
+  border: 0;
+  border-radius: var(--ds-radius-sm);
+  background: var(--ds-color-surface-muted);
+  box-shadow: var(--ds-shadow-ring);
+}
+
+.ds-tabs--segmented .ds-tabs__tab {
+  min-height: var(--ds-size-control-sm);
+  padding: 0 var(--ds-space-12);
+  border-radius: var(--ds-radius-xs);
+  font-size: var(--ds-type-meta-size);
+}
+
+.ds-tabs--segmented .ds-tabs__tab::after {
+  content: none;
+}
+
+.ds-tabs--segmented .ds-tabs__tab[aria-selected="true"] {
+  background: var(--ds-color-surface);
+  box-shadow: var(--ds-shadow-control);
+}

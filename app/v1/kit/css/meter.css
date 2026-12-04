@@ -1,0 +1,40 @@
+/* A meter shows a share of a whole in the data colour: a probability, a
+ * conversion, how much of a plan is paid. Set the fill's width inline
+ * (style="width: 25%") and always print the number beside it. */
+
+.ds-meter {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-space-8);
+  color: var(--ds-color-ink-muted);
+  font-size: var(--ds-type-app-meta-size);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--ds-type-app-meta-leading);
+  white-space: nowrap;
+}
+
+.ds-meter__track {
+  position: relative;
+  flex: none;
+  width: var(--ds-size-meter-width);
+  height: var(--ds-size-meter);
+  overflow: hidden;
+  border-radius: var(--ds-radius-pill);
+  background: var(--ds-color-data-soft);
+}
+
+.ds-meter--block .ds-meter__track {
+  flex: 1;
+  width: auto;
+}
+
+.ds-meter--block {
+  display: flex;
+}
+
+.ds-meter__fill {
+  display: block;
+  height: 100%;
+  border-radius: var(--ds-radius-pill);
+  background: var(--ds-color-data);
+}

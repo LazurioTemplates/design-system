@@ -1,4 +1,5 @@
 ---
+import { cx } from "../core/classes";
 import type { TabItem } from "../core/types";
 
 interface Props {
@@ -7,12 +8,14 @@ interface Props {
   /** Each item's content goes into the slot named by its id. */
   items: TabItem[];
   selected?: string;
+  /** Segmented: two to four views of the same list, as a small inset track. */
+  variant?: "line" | "segmented";
 }
 
-const { label, items, selected = items[0]?.id } = Astro.props;
+const { label, items, selected = items[0]?.id, variant = "line" } = Astro.props;
 const panels = await Promise.all(items.map((item) => Astro.slots.render(item.id)));
 ---
-<div class="ds-tabs" data-ds-tabs>
+<div class={cx("ds-tabs", variant === "segmented" && "ds-tabs--segmented")} data-ds-tabs>
   <div class="ds-tabs__list" role="tablist" aria-label={label}>
     {
       items.map((item) => (

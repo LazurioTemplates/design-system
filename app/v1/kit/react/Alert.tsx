@@ -14,16 +14,33 @@ export type AlertProps = {
   live?: "polite" | "assertive";
   locale?: Locale;
   actions?: ReactNode;
+  /** One line with the actions at the end, for something waiting on the person. */
+  inline?: boolean;
   children?: ReactNode;
 };
 
-export function Alert({ tone = "info", title, live, locale, actions, children }: AlertProps) {
+export function Alert({
+  tone = "info",
+  title,
+  live,
+  locale,
+  actions,
+  inline,
+  children,
+}: AlertProps) {
   const toneWord = (
     <span className="ds-visually-hidden">{`${messagesFor(locale).tone[tone]}: `}</span>
   );
   const role = live === "assertive" ? "alert" : live === "polite" ? "status" : undefined;
   return (
-    <div className={cx("ds-alert", tone !== "info" && `ds-alert--${tone}`)} role={role}>
+    <div
+      className={cx(
+        "ds-alert",
+        tone !== "info" && `ds-alert--${tone}`,
+        inline && "ds-alert--inline",
+      )}
+      role={role}
+    >
       <Icon name={TONE_ICON[tone] ?? "info-circle"} className="ds-alert__icon" />
       <div className="ds-alert__content">
         {title ? (

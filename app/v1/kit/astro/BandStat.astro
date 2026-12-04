@@ -1,0 +1,19 @@
+---
+interface Props {
+  label: string;
+  value: string;
+  /** A line under the value. */
+  sub?: string;
+  /** The figure of the band, larger; at most one per band. */
+  lead?: boolean;
+  /** A tile: a figure that follows the lead one. */
+  tile?: boolean;
+}
+
+const { label, value, sub, lead, tile } = Astro.props;
+---
+<div class={tile ? "ds-band__tile" : "ds-band__item"}>
+  <p class="ds-band__label">{label}</p>
+  <p class={lead ? "ds-band__figure" : "ds-band__value"}>{value}</p>
+  {sub && <p class="ds-band__sub">{sub}</p>}
+</div>

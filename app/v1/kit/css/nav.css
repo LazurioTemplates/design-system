@@ -51,9 +51,17 @@
   border-radius: var(--ds-radius-pill);
 }
 
+.ds-nav__link .ds-icon {
+  color: var(--ds-color-ink-muted);
+}
+
 .ds-nav__link[aria-current="page"] {
   background: var(--ds-color-surface-selected);
-  font-weight: var(--ds-type-label-weight);
+  font-weight: var(--ds-type-status-weight);
+}
+
+.ds-nav__link[aria-current="page"] .ds-icon {
+  color: var(--ds-color-ink);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -79,8 +87,9 @@
   min-width: var(--ds-size-icon-md);
   padding: 0 var(--ds-space-4);
   border-radius: var(--ds-radius-pill);
-  background: var(--ds-color-surface-muted);
-  color: var(--ds-color-ink-muted);
+  background: transparent;
+  color: var(--ds-color-ink-faint);
+  font-weight: var(--ds-type-meta-weight);
   font-size: var(--ds-type-status-size);
   font-variant-numeric: tabular-nums;
   text-align: center;

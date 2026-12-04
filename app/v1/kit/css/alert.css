@@ -71,3 +71,31 @@
   gap: var(--ds-space-8);
   margin-block-start: var(--ds-space-8);
 }
+
+/* Inline: one line with its actions at the end, for something waiting on the
+ * person, such as changes to review (Lazurio's request bar). */
+.ds-alert--inline {
+  align-items: center;
+  padding: var(--ds-space-8) var(--ds-space-8) var(--ds-space-8) var(--ds-space-16);
+}
+
+.ds-alert--inline .ds-alert__icon {
+  margin-block-start: 0;
+}
+
+.ds-alert--inline .ds-alert__content {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ds-space-4) var(--ds-space-12);
+}
+
+.ds-alert--inline .ds-alert__title,
+.ds-alert--inline .ds-alert__body {
+  color: var(--ds-color-ink);
+  font-size: var(--ds-type-body-sm-size);
+}
+
+.ds-alert--inline .ds-alert__actions {
+  margin: 0 0 0 auto;
+}

@@ -46,6 +46,13 @@
   --_fg: var(--ds-color-info);
 }
 
+/* Plain: the state as a coloured word with its icon and no fill, for a
+ * table cell or a card where a pill would be too loud (as in Lazurio). */
+.ds-badge--plain {
+  padding-inline: 0;
+  background: transparent;
+}
+
 .ds-badge .ds-icon {
   width: var(--ds-size-icon-sm);
   height: var(--ds-size-icon-sm);

@@ -1,6 +1,9 @@
 /* Form fields: a label above, a hint before the control, an error after it.
- * Single-line fields and selects are pills; a textarea has the card radius.
- * Text in a field is at least 16 px, so a phone never zooms into it. */
+ * A field has a hairline ring and a soft drop instead of a border, firmer on
+ * hover and while typing. Single-line fields and selects are pills on a
+ * website and rounded rectangles inside an App; a textarea has the card
+ * radius. On a touch screen text in a field is at least 16 px, so a phone
+ * never zooms into it. */
 
 .ds-field {
   display: grid;
@@ -52,16 +55,26 @@
   min-width: 0;
   min-height: var(--ds-size-control-md);
   margin: 0;
+  --_radius: var(--ds-radius-pill);
   padding: 0 var(--ds-space-16);
-  border: var(--ds-size-border) solid var(--ds-color-line-strong);
-  border-radius: var(--ds-radius-pill);
+  border: 0;
+  border-radius: var(--_radius);
   background: var(--ds-color-surface);
+  box-shadow: var(--ds-shadow-control);
   color: var(--ds-color-ink);
   font-family: var(--ds-type-body-font);
-  font-size: max(var(--ds-type-body-size), var(--ds-space-16));
+  font-size: var(--ds-type-body-size);
   line-height: var(--ds-type-label-leading);
   letter-spacing: var(--ds-type-body-tracking);
-  transition: border-color var(--ds-duration-fast) var(--ds-ease-standard);
+  transition: box-shadow var(--ds-duration-fast) var(--ds-ease-standard);
+}
+
+@media (pointer: coarse) {
+  .ds-input,
+  .ds-select,
+  .ds-textarea {
+    font-size: max(var(--ds-type-body-size), var(--ds-space-16));
+  }
 }
 
 .ds-textarea {
@@ -83,27 +96,29 @@
   .ds-input:hover:not(:disabled),
   .ds-select:hover:not(:disabled),
   .ds-textarea:hover:not(:disabled) {
-    border-color: var(--ds-color-ink-muted);
+    box-shadow: var(--ds-shadow-control-hover);
   }
 }
 
 .ds-input:focus-visible,
 .ds-select:focus-visible,
 .ds-textarea:focus-visible {
-  border-color: var(--ds-color-focus);
-  outline-offset: var(--ds-space-0);
+  box-shadow: var(--ds-shadow-control-focus);
+  outline-offset: var(--ds-space-2);
 }
 
 .ds-input[aria-invalid="true"],
 .ds-select[aria-invalid="true"],
 .ds-textarea[aria-invalid="true"] {
-  border-color: var(--ds-color-danger);
+  box-shadow:
+    0 0 0 var(--ds-size-border) var(--ds-color-danger),
+    var(--ds-shadow-raised);
 }
 
 .ds-input:disabled,
 .ds-select:disabled,
 .ds-textarea:disabled {
-  border-color: var(--ds-color-line);
+  box-shadow: var(--ds-shadow-ring);
   background: var(--ds-color-surface-muted);
   color: var(--ds-color-ink-muted);
   cursor: not-allowed;
@@ -111,7 +126,8 @@
 
 .ds-input[readonly],
 .ds-textarea[readonly] {
-  border-style: dashed;
+  background: var(--ds-color-surface-muted);
+  box-shadow: var(--ds-shadow-ring);
 }
 
 .ds-select-wrap {
@@ -248,6 +264,7 @@
   margin: 0;
   border-radius: var(--ds-radius-pill);
   background: var(--ds-color-line-strong);
+  box-shadow: var(--ds-shadow-inset);
   cursor: pointer;
   transition: background-color var(--ds-duration-fast) var(--ds-ease-standard);
 }
@@ -261,6 +278,7 @@
   height: calc(var(--ds-size-icon-md) - var(--ds-space-4));
   border-radius: var(--ds-radius-pill);
   background: var(--ds-color-surface);
+  box-shadow: var(--ds-shadow-raised);
   transition: transform var(--ds-duration-base) var(--ds-ease-out);
 }
 

@@ -19,6 +19,7 @@ export type Messages = {
   optional: string;
   notifications: string;
   breadcrumbs: string;
+  help: string;
   tone: Record<Tone, string>;
 };
 
@@ -30,6 +31,7 @@ export const messages: Record<Locale, Messages> = {
     optional: "nepovinné",
     notifications: "Oznámení",
     breadcrumbs: "Drobečková navigace",
+    help: "Nápověda",
     tone: {
       neutral: "Stav",
       accent: "Stav",
@@ -46,6 +48,7 @@ export const messages: Record<Locale, Messages> = {
     optional: "optional",
     notifications: "Notifications",
     breadcrumbs: "Breadcrumb",
+    help: "Help",
     tone: {
       neutral: "Status",
       accent: "Status",

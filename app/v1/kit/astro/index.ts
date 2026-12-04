@@ -2,6 +2,8 @@
 // layout: `import "<kit>/styles.css";`.
 export { default as Alert } from "./Alert.astro";
 export { default as Badge } from "./Badge.astro";
+export { default as Band } from "./Band.astro";
+export { default as BandStat } from "./BandStat.astro";
 export { default as Breadcrumbs } from "./Breadcrumbs.astro";
 export { default as Button } from "./Button.astro";
 export { default as Card } from "./Card.astro";
@@ -10,7 +12,9 @@ export { default as Dialog } from "./Dialog.astro";
 export { default as EmptyState } from "./EmptyState.astro";
 export { default as Icon } from "./Icon.astro";
 export { default as Logo } from "./Logo.astro";
+export { default as Meter } from "./Meter.astro";
 export { default as Nav } from "./Nav.astro";
+export { default as PageHeader } from "./PageHeader.astro";
 export { default as RadioGroup } from "./RadioGroup.astro";
 export { default as Select } from "./Select.astro";
 export { default as Switch } from "./Switch.astro";

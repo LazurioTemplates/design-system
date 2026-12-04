@@ -1,4 +1,5 @@
-/* A card is a white object on paper with a hairline and no shadow. */
+/* A card is a white object with a hairline ring. In the flow of a page it
+ * has no shadow; a card on a grey stage (a board column) is lifted. */
 
 .ds-card {
   display: grid;
@@ -6,15 +7,20 @@
   align-content: start;
   min-width: 0;
   padding: var(--ds-space-24);
-  border: var(--ds-size-border) solid var(--ds-color-line);
+  border: 0;
   border-radius: var(--ds-radius-md);
   background: var(--ds-color-surface);
+  box-shadow: var(--ds-shadow-ring);
   color: var(--ds-color-ink);
 }
 
+.ds-card--lifted {
+  box-shadow: var(--ds-shadow-ring), var(--ds-shadow-lifted);
+}
+
 .ds-card--muted {
-  border-color: var(--ds-color-surface-muted);
   background: var(--ds-color-surface-muted);
+  box-shadow: none;
 }
 
 .ds-card__title {
@@ -48,7 +54,7 @@
   position: relative;
   padding-inline-end: calc(var(--ds-space-24) + var(--ds-size-icon-md) + var(--ds-space-8));
   text-decoration: none;
-  transition: border-color var(--ds-duration-fast) var(--ds-ease-standard);
+  transition: box-shadow var(--ds-duration-fast) var(--ds-ease-standard);
 }
 
 .ds-card__arrow {
@@ -61,7 +67,7 @@
 
 @media (hover: hover) and (pointer: fine) {
   .ds-card--link:hover {
-    border-color: var(--ds-color-line-strong);
+    box-shadow: var(--ds-shadow-ring), var(--ds-shadow-lifted);
   }
 
   .ds-card--link:hover .ds-card__arrow {

@@ -10,14 +10,16 @@ interface Props {
   /** Announce it when it appears after the page loaded. */
   live?: "polite" | "assertive";
   locale?: Locale;
+  /** One line with the actions at the end, for something waiting on the person. */
+  inline?: boolean;
 }
 
-const { tone = "info", title, live, locale } = Astro.props;
+const { tone = "info", title, live, locale, inline } = Astro.props;
 const toneWord = `${messagesFor(locale).tone[tone]}: `;
 const role = live === "assertive" ? "alert" : live === "polite" ? "status" : undefined;
 const hasBody = Astro.slots.has("default");
 ---
-<div class={cx("ds-alert", tone !== "info" && `ds-alert--${tone}`)} role={role}>
+<div class={cx("ds-alert", tone !== "info" && `ds-alert--${tone}`, inline && "ds-alert--inline")} role={role}>
   <Icon name={TONE_ICON[tone] ?? "info-circle"} class="ds-alert__icon" />
   <div class="ds-alert__content">
     {
