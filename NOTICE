@@ -7,6 +7,11 @@ tokens, the Markdown content, the brand of the invented company Example (its
 logo symbol, its illustrations, its texts), the design-system skill and the
 screenshots in docs/screenshots/.
 
+The module's stone in app/v1/public/stone.png (the mark beside the viewer's
+name) is a brand asset of Lazurio and is not licensed under the MIT License.
+It may be used only to mark this module inside Lazurio; a copy used anywhere
+else replaces it with its own mark.
+
 The brand is invented. "Example", its logo, its people, customers, invoices
 and figures are fictional; they describe no real company, person or customer.
 The license covers the files, not a trademark: an Organization that adopts

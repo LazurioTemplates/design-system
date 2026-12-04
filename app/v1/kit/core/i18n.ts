@@ -20,6 +20,15 @@ export type Messages = {
   notifications: string;
   breadcrumbs: string;
   help: string;
+  start: {
+    hide: string;
+    prompt: string;
+    copied: string;
+    of: string;
+    progress: string;
+    done: string;
+    todo: string;
+  };
   tone: Record<Tone, string>;
 };
 
@@ -32,6 +41,15 @@ export const messages: Record<Locale, Messages> = {
     notifications: "Oznámení",
     breadcrumbs: "Drobečková navigace",
     help: "Nápověda",
+    start: {
+      hide: "Skrýt",
+      prompt: "Zadat agentovi",
+      copied: "Zkopírováno",
+      of: "z",
+      progress: "Hotové kroky",
+      done: "Hotovo",
+      todo: "Zbývá",
+    },
     tone: {
       neutral: "Stav",
       accent: "Stav",
@@ -49,6 +67,15 @@ export const messages: Record<Locale, Messages> = {
     notifications: "Notifications",
     breadcrumbs: "Breadcrumb",
     help: "Help",
+    start: {
+      hide: "Hide",
+      prompt: "Ask your agent",
+      copied: "Copied",
+      of: "of",
+      progress: "Steps done",
+      done: "Done",
+      todo: "To do",
+    },
     tone: {
       neutral: "Status",
       accent: "Status",

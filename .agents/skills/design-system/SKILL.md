@@ -1,6 +1,6 @@
 ---
 name: design-system
-description: Use whenever you build, change or review anything people see for this Organization (an App screen, a website or knowledge base page, a document, a presentation, an e-mail) or take this design system into another module. It says where the rules are, which component fits which need, how to use the kit from Astro or React, and what to check before handing over. The rules of this design system win over any other design advice.
+description: Use whenever you build, change or review anything people see for this Organization, give a module its App frame or its Getting started (an App screen, a website or knowledge base page, a document, a presentation, an e-mail) or take this design system into another module. It says where the rules are, which component fits which need, how to use the kit from Astro or React, and what to check before handing over. The rules of this design system win over any other design advice.
 ---
 
 # Using the design system
@@ -41,6 +41,17 @@ description: Use whenever you build, change or review anything people see for th
   with the next step.
 - Send, publish, pay, delete: prepare a draft, confirm in a `Dialog` whose
   button names the action, act only after the confirmation.
+
+## An App of the Organization
+
+- Wrap the App in the App frame (`.ds-app`, the viewer's page "App frame"):
+  the column with the module's stone, its name and the Organization, the
+  navigation, and the page with `PageHeader` (title, help, one line of
+  state, one action).
+- Give a new module "Getting started" (`GettingStarted`): three to six steps
+  that make it the Organization's own, each ticked off by the data, with the
+  place in the App and a sentence for the agent. Keep the steps in one file
+  the agent reads too, and walk the person through them after an adoption.
 
 ## Language
 

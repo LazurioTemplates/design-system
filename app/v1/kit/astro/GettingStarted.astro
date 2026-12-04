@@ -1,0 +1,70 @@
+---
+import { messagesFor } from "../core/i18n";
+import type { HeadingLevel, Locale, StartStep } from "../core/types";
+import Button from "./Button.astro";
+import Icon from "./Icon.astro";
+import Meter from "./Meter.astro";
+
+interface Props {
+  /** Names the list in this browser's memory, so "Hide" lasts. */
+  id: string;
+  title: string;
+  steps: StartStep[];
+  locale?: Locale;
+  /** 2 by default; the steps take the level under it. */
+  headingLevel?: HeadingLevel;
+}
+
+const { id, title, steps, locale, headingLevel = 2 } = Astro.props;
+const words = messagesFor(locale).start;
+const done = steps.filter((step) => step.done).length;
+const show = steps.length > 0 && done < steps.length;
+const Heading = `h${headingLevel}` as const;
+const StepHeading = `h${Math.min(headingLevel + 1, 4) as HeadingLevel}` as const;
+---
+{
+  show && (
+    <section class="ds-start" data-ds-start={id} aria-labelledby={`${id}-title`}>
+      <div class="ds-start__head">
+        <Heading class="ds-start__title" id={`${id}-title`}>{title}</Heading>
+        <Meter value={(done / steps.length) * 100} label={words.progress} text={`${done} ${words.of} ${steps.length}`} />
+        <Button size="sm" variant="quiet" data-ds-start-hide="">{words.hide}</Button>
+      </div>
+      <ol class="ds-start__steps">
+        {steps.map((step) => (
+          <li class="ds-start__step" data-done={step.done ? "" : undefined}>
+            <span class="ds-start__check" aria-hidden="true">{step.done && <Icon name="check" size="sm" />}</span>
+            <StepHeading class="ds-start__step-title"><span class="ds-visually-hidden">{`${step.done ? words.done : words.todo}: `}</span>{step.title}</StepHeading>
+            <p class="ds-start__text">{step.text}</p>
+            {(step.action || step.prompt) && (
+              <div class="ds-start__actions">
+                {step.action && <Button size="sm" href={step.action.href}>{step.action.label}</Button>}
+                {step.prompt && (
+                  <Button size="sm" icon="copy" class="ds-start__prompt" data-ds-copy={step.prompt} data-ds-copied={words.copied}>{words.prompt}</Button>
+                )}
+              </div>
+            )}
+          </li>
+        ))}
+      </ol>
+    </section>
+  )
+}
+
+<script>
+  import { bindCopy, startKey } from "../core/copy";
+
+  bindCopy();
+  for (const start of document.querySelectorAll<HTMLElement>("[data-ds-start]")) {
+    const key = startKey(start.dataset.dsStart ?? "");
+    try {
+      if (localStorage.getItem(key) === "hidden") start.hidden = true;
+    } catch {}
+    start.querySelector("[data-ds-start-hide]")?.addEventListener("click", () => {
+      try {
+        localStorage.setItem(key, "hidden");
+      } catch {}
+      start.hidden = true;
+    });
+  }
+</script>

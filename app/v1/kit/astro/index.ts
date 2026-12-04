@@ -10,6 +10,7 @@ export { default as Card } from "./Card.astro";
 export { default as Checkbox } from "./Checkbox.astro";
 export { default as Dialog } from "./Dialog.astro";
 export { default as EmptyState } from "./EmptyState.astro";
+export { default as GettingStarted } from "./GettingStarted.astro";
 export { default as Icon } from "./Icon.astro";
 export { default as Logo } from "./Logo.astro";
 export { default as Meter } from "./Meter.astro";

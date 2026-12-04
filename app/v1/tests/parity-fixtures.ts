@@ -267,6 +267,45 @@ export const FIXTURES: Fixture[] = [
     react: { onHelp: () => {} },
     slots: { actions: "Nový případ" },
   },
+  {
+    id: "getting-started",
+    component: "GettingStarted",
+    props: {
+      id: "start-deals",
+      title: "Začínáme",
+      steps: [
+        {
+          id: "stages",
+          title: "Fáze obchodu",
+          text: "Upravte fáze.",
+          done: true,
+          action: { label: "Nastavení", href: "#/settings" },
+        },
+        {
+          id: "import",
+          title: "Firmy a případy",
+          text: "Převezměte data.",
+          action: { label: "Import", href: "#/import" },
+          prompt: "Převezmi data z exportu.",
+        },
+        {
+          id: "mail",
+          title: "Pošta a agent",
+          text: "Napojte poštu.",
+          prompt: "Založ případ z e-mailu.",
+        },
+      ],
+    },
+  },
+  {
+    id: "getting-started-done",
+    component: "GettingStarted",
+    props: {
+      id: "start-done",
+      title: "Začínáme",
+      steps: [{ id: "a", title: "A", text: "a", done: true }],
+    },
+  },
   { id: "band", component: "Band", props: { label: "Forecast" }, text: "24 000 Kč" },
   {
     id: "band-stat",

@@ -22,6 +22,7 @@ export {
   TextField,
   type TextFieldProps,
 } from "./fields";
+export { GettingStarted, type GettingStartedProps } from "./GettingStarted";
 export { Icon, type IconProps } from "./Icon";
 export { Logo, type LogoProps } from "./Logo";
 export { Meter, type MeterProps } from "./Meter";

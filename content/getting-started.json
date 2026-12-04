@@ -1,0 +1,107 @@
+{
+  "schema": "design-system.getting-started.v1",
+  "about": "The steps that make the design system the Organization's own. The viewer shows them on its first page until they are done; the agent walks the person through the same steps after an adoption (docs/adoption.md, step 7). A step is done when the brand no longer carries the example's value named in `example`.",
+  "example": {
+    "name": "Example",
+    "accent": "#0d12db",
+    "fonts": ["Inter Variable", "Inter Tight Variable"],
+    "logoMarkupSha256": "a5ef3c92f87f9f203bf5471bb2cf8cbe084650a881e20858eee0bb1df878b2e1"
+  },
+  "steps": [
+    {
+      "id": "name",
+      "page": "brand",
+      "cs": {
+        "title": "Název a popis",
+        "text": "Jak se Organizace jmenuje a čím se zabývá, česky i anglicky.",
+        "action": "Značka",
+        "prompt": "Nastav v design systému název naší Organizace a krátký popis česky i anglicky. Vezmi je z našeho webu a před uložením mi je ukaž."
+      },
+      "en": {
+        "title": "Name and summary",
+        "text": "What the Organization is called and what it does, in Czech and English.",
+        "action": "Brand",
+        "prompt": "Set our Organization's name and a short summary in Czech and English in the design system. Take them from our website and show them to me before you save."
+      }
+    },
+    {
+      "id": "logo",
+      "cs": {
+        "title": "Logo",
+        "text": "Symbol a celé logo jako SVG, pro světlý i tmavý podklad.",
+        "prompt": "Nahrál jsem logo do Souborů. Dej ho do design systému jako symbol značky a ukaž mi ho ve světlém i tmavém režimu."
+      },
+      "en": {
+        "title": "Logo",
+        "text": "The symbol and the full logo as SVG, for a light and a dark background.",
+        "prompt": "I uploaded our logo to Files. Put it into the design system as the brand's symbol and show it to me in light and dark mode."
+      }
+    },
+    {
+      "id": "colours",
+      "page": "foundations/colors",
+      "cs": {
+        "title": "Barvy",
+        "text": "Hlavní barva značky. Agent dopočítá odstíny a ohlídá kontrast.",
+        "action": "Barvy",
+        "prompt": "Nastav v design systému naši hlavní barvu značky (najdeš ji na našem webu). Dopočítej z ní odstíny, ohlídej kontrast a ukaž mi barvy ve světlém i tmavém režimu."
+      },
+      "en": {
+        "title": "Colour",
+        "text": "The brand's main colour. Your agent derives its steps and checks the contrast.",
+        "action": "Colour",
+        "prompt": "Set our brand's main colour in the design system (you'll find it on our website). Derive its steps, check the contrast and show me the colours in light and dark mode."
+      }
+    },
+    {
+      "id": "fonts",
+      "page": "foundations/typography",
+      "cs": {
+        "title": "Písma",
+        "text": "Název písma, nebo jeho soubory i s licencí.",
+        "action": "Typografie",
+        "prompt": "Nastav v design systému naše písma. Zjisti, jaké používáme na webu, ověř jejich licenci a ukaž mi typografii, než ji uložíš."
+      },
+      "en": {
+        "title": "Fonts",
+        "text": "The font's name, or its files with their licence.",
+        "action": "Typography",
+        "prompt": "Set our fonts in the design system. Find out which ones our website uses, check their licence and show me the typography before you save."
+      }
+    },
+    {
+      "id": "voice",
+      "page": "voice",
+      "cs": {
+        "title": "Hlas a ukázky",
+        "text": "Web, brand manuál nebo pár textů, které se vám líbí.",
+        "action": "Hlas a texty",
+        "prompt": "Popiš v design systému, jak naše značka vypadá a mluví. Vycházej z našeho webu a podkladů v Souborech, nic si nevymýšlej a návrh mi ukaž."
+      },
+      "en": {
+        "title": "Voice and samples",
+        "text": "Your website, a brand manual or a few texts you like.",
+        "action": "Voice and writing",
+        "prompt": "Describe in the design system how our brand looks and speaks. Work from our website and the material in Files, invent nothing and show me the draft."
+      }
+    }
+  ],
+  "work": [
+    {
+      "id": "modules",
+      "cs": { "title": "Nové moduly ho mají samy", "text": "Web, Knowledgebase i aplikace z Marketplace převezmou vaši značku jedním řádkem.", "prompt": "Přepni naše moduly (web, Knowledgebase a aplikace) na design system naší Organizace a ukaž mi je, než změny publikuješ." },
+      "en": { "title": "New modules take it themselves", "text": "The website, the Knowledgebase and Apps from the Marketplace take your brand by one line.", "prompt": "Switch our modules (website, Knowledgebase and Apps) to our Organization's design system and show them to me before you publish the changes." }
+    },
+    {
+      "id": "change",
+      "cs": { "title": "Změna značky", "text": "Řekněte agentovi, co změnit. Připraví návrh a ukáže ho, než ho vydá.", "prompt": "Chci v design systému změnit: … Připrav návrh, ukaž mi dotčené stránky ve světlém i tmavém režimu a vydej ho, až řeknu." },
+      "en": { "title": "Changing the brand", "text": "Tell your agent what to change. It prepares a draft and shows it before releasing it.", "prompt": "I want to change in the design system: … Prepare a draft, show me the pages it touches in light and dark mode and release it when I say so." }
+    },
+    {
+      "id": "documents",
+      "page": "voice",
+      "cs": { "title": "Prezentace a dokumenty", "text": "Agent bere barvy, písmo a hlas odsud, nevymýšlí je.", "action": "Hlas a texty" },
+      "en": { "title": "Presentations and documents", "text": "Your agent takes colour, type and voice from here and invents none.", "action": "Voice and writing" }
+    }
+  ]
+}
