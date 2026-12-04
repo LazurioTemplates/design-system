@@ -20,3 +20,7 @@ Tabs do not move: people switch them often, and motion would slow them down.
 ## Accessibility
 
 The list has the `tablist` role, the tabs `tab` with `aria-selected` and `aria-controls`, the panels `tabpanel` with `aria-labelledby`. Hidden panels carry the `hidden` attribute.
+
+## Segmented
+
+`variant="segmented"` draws two to four views of the same list (Board, List) as a small inset track with the chosen segment raised on it. Filters that narrow a list are chips, not tabs.

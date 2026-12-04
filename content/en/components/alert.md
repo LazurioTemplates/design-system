@@ -21,3 +21,7 @@ dont:
 ## Announcing to a screen reader
 
 An alert present since the page loaded is not announced. When it appears later, use `live="polite"`; `live="assertive"` only for an error that stops the work. The tone is told to the screen reader with a word ("Warning:") before the title.
+
+## Inline
+
+`inline` sets the alert on one line with its action at the end. It suits something waiting on the person, such as changes waiting to be published, above the page's content.

@@ -24,3 +24,7 @@ dont:
 ## Přístupnost
 
 Ikona odznaku je pro čtečku skrytá; stav nese slovo. Když slovo samo nestačí (například „3“), doplňte ho skrytým textem.
+
+## Bez výplně
+
+`plain` odebere výplň a nechá barevné slovo s ikonou, do buňky tabulky nebo karty, kde by pilulka byla příliš hlasitá: „Po splatnosti“ v barvě chyby, „Zaplaceno“ v barvě úspěchu.

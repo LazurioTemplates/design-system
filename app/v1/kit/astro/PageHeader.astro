@@ -1,6 +1,6 @@
 ---
 import { messagesFor } from "../core/i18n";
-import type { Locale } from "../core/types";
+import type { HeadingLevel, Locale } from "../core/types";
 import Icon from "./Icon.astro";
 
 interface Props {
@@ -10,16 +10,19 @@ interface Props {
   /** Shows the help button, which opens the page's help (a link or a dialog). */
   help?: boolean;
   locale?: Locale;
+  /** 1 by default; a page head shown inside another page (a sample) takes 2. */
+  headingLevel?: 1 | HeadingLevel;
 }
 
-const { title, meta, help, locale } = Astro.props;
+const { title, meta, help, locale, headingLevel = 1 } = Astro.props;
+const Heading = `h${headingLevel}` as const;
 ---
 <header class="ds-page-head">
   <div class="ds-page-head__text">
-    <h1 class="ds-page-head__title">
+    <Heading class="ds-page-head__title">
       {title}
       {help && <button type="button" class="ds-page-head__help" aria-label={messagesFor(locale).help}><Icon name="help-circle" /></button>}
-    </h1>
+    </Heading>
     {meta && <p class="ds-page-head__meta">{meta}</p>}
   </div>
   {Astro.slots.has("actions") && <div class="ds-page-head__actions"><slot name="actions" /></div>}

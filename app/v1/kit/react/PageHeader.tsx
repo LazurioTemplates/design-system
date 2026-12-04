@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { messagesFor } from "../core/i18n";
-import type { Locale } from "../core/types";
+import type { HeadingLevel, Locale } from "../core/types";
 import { Icon } from "./Icon";
 
 export type PageHeaderProps = {
@@ -10,16 +10,26 @@ export type PageHeaderProps = {
   /** Shows the help button; called when it is pressed. */
   onHelp?: () => void;
   locale?: Locale;
+  /** 1 by default; a page head shown inside another page (a sample) takes 2. */
+  headingLevel?: 1 | HeadingLevel;
   /** At most one primary action, on the right. */
   actions?: ReactNode;
 };
 
 /** The head of a page in an App: the title, its help, a line of state, the action. */
-export function PageHeader({ title, meta, onHelp, locale, actions }: PageHeaderProps) {
+export function PageHeader({
+  title,
+  meta,
+  onHelp,
+  locale,
+  headingLevel = 1,
+  actions,
+}: PageHeaderProps) {
+  const Heading = `h${headingLevel}` as const;
   return (
     <header className="ds-page-head">
       <div className="ds-page-head__text">
-        <h1 className="ds-page-head__title">
+        <Heading className="ds-page-head__title">
           {title}
           {onHelp ? (
             <button
@@ -31,7 +41,7 @@ export function PageHeader({ title, meta, onHelp, locale, actions }: PageHeaderP
               <Icon name="help-circle" />
             </button>
           ) : null}
-        </h1>
+        </Heading>
         {meta != null ? <p className="ds-page-head__meta">{meta}</p> : null}
       </div>
       {actions != null ? <div className="ds-page-head__actions">{actions}</div> : null}

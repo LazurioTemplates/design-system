@@ -21,3 +21,7 @@ dont:
 ## Oznámení čtečce
 
 Upozornění, které je na stránce od načtení, se neoznamuje. Když se objeví později, použijte `live="polite"`; `live="assertive"` jen pro chybu, která zastaví práci. Tón se čtečce řekne slovem („Varování:“) před nadpisem.
+
+## Na jednom řádku
+
+`inline` dá upozornění na jeden řádek s akcí na konci. Hodí se pro to, co čeká na člověka, třeba změny čekající na publikování, nad obsahem stránky.

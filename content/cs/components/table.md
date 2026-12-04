@@ -27,3 +27,7 @@ Sloupec, podle kterého se dá řadit, má v hlavičce tlačítko `ds-table__sor
 ## Varianty
 
 Výchozí, kompaktní (`density="compact"`) pro husté přehledy a interaktivní (`interactive`), jejíž řádky reagují na ukazatel, když otevírají detail.
+
+## V kartě
+
+Tabulka sedí v kartě s prstencem a její hlavička má barvu stránky. Nad tabulkou může ve stejné kartě stát řádek s názvem a počtem; stavy v buňkách jsou odznaky bez výplně.

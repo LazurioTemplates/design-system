@@ -24,3 +24,7 @@ A tag (`Tag`) labels data: a document number, a category, a keyword. It is squar
 ## Accessibility
 
 The badge's icon is hidden from screen readers; the word carries the state. When the word alone is not enough (for example "3"), add hidden text.
+
+## Plain
+
+`plain` drops the fill and keeps the coloured word with its icon, for a table cell or a card where a pill would be too loud: "Overdue" in the error colour, "Paid" in the success colour.

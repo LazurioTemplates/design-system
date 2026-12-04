@@ -1,6 +1,6 @@
 ---
 title: "Button"
-description: "Starts an action. A pill; the primary action is black in the light theme and white in the dark."
+description: "Starts an action. A pill on a website, a rounded rectangle in an App, with a hairline ring; the primary action is black in the light theme and light in the dark."
 do:
   - "Keep at most one primary button on a screen."
   - "Name the action with a verb and its result (\"Send invoice\")."

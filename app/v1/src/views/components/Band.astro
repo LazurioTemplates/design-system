@@ -1,0 +1,48 @@
+---
+import Band from "design-system/astro/Band.astro";
+import BandStat from "design-system/astro/BandStat.astro";
+import Demo from "../../components/Demo.astro";
+import type { ViewProps } from "../types";
+import Layout from "./Layout.astro";
+
+type Props = ViewProps;
+const props = Astro.props;
+const { locale } = props;
+const t = {
+  cs: { label: "Forecast", lead: "Forecast na listopad", leadValue: "24 000 Kč", leadSub: "Zaplaceno celé", pipe: "Otevřená pipeline", pipeValue: "2 435 900 Kč", pipeSub: "9 případů", way: "Na cestě", wayValue: "170 780 Kč", waySub: "Čeká na platbu" },
+  en: { label: "Forecast", lead: "Forecast for November", leadValue: "CZK 24,000", leadSub: "Paid in full", pipe: "Open pipeline", pipeValue: "CZK 2,435,900", pipeSub: "9 deals", way: "On the way", wayValue: "CZK 170,780", waySub: "Waiting for payment" },
+}[locale];
+const code = {
+  astro: `
+---
+import Band from "design-system/astro/Band.astro";
+import BandStat from "design-system/astro/BandStat.astro";
+---
+<Band label="${t.label}">
+  <BandStat lead label="${t.lead}" value="${t.leadValue}" sub="${t.leadSub}" />
+  <BandStat tile label="${t.pipe}" value="${t.pipeValue}" sub="${t.pipeSub}" />
+  <BandStat tile label="${t.way}" value="${t.wayValue}" sub="${t.waySub}" />
+</Band>`,
+  react: `
+import { Band, BandStat } from "design-system/react";
+
+<Band label="${t.label}">
+  <BandStat lead label="${t.lead}" value="${t.leadValue}" sub="${t.leadSub}" />
+  <BandStat tile label="${t.pipe}" value="${t.pipeValue}" sub="${t.pipeSub}" />
+  <BandStat tile label="${t.way}" value="${t.wayValue}" sub="${t.waySub}" />
+</Band>`,
+};
+---
+<Layout {...props} code={code}>
+  <Demo slot="example" locale={locale} layout="stack" single>
+    {
+      () => (
+        <Band label={t.label}>
+          <BandStat lead label={t.lead} value={t.leadValue} sub={t.leadSub} />
+          <BandStat tile label={t.pipe} value={t.pipeValue} sub={t.pipeSub} />
+          <BandStat tile label={t.way} value={t.wayValue} sub={t.waySub} />
+        </Band>
+      )
+    }
+  </Demo>
+</Layout>

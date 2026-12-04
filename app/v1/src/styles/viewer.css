@@ -528,62 +528,42 @@
   }
 }
 
-/* The example App screen. */
+/* The example App screen: the kit's App frame (.ds-app) set into the page. */
 
 .app-frame {
-  display: grid;
-  grid-template-columns: calc(var(--ds-size-sidebar) - var(--ds-space-32)) minmax(0, 1fr);
+  min-height: 0;
   overflow: hidden;
-  border: var(--ds-size-border) solid var(--ds-color-line);
   border-radius: var(--ds-radius-lg);
-  background: var(--ds-color-surface);
+  box-shadow: var(--ds-shadow-ring);
 }
 
-@media (max-width: 767.98px) {
-  .app-frame {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .app-frame__side {
-    display: none;
-  }
+.app-frame .ds-app__side {
+  position: static;
+  height: auto;
 }
 
-.app-frame__side {
-  display: grid;
-  align-content: start;
-  gap: var(--ds-space-20);
-  padding: var(--ds-space-20) var(--ds-space-12);
-  border-inline-end: var(--ds-size-border) solid var(--ds-color-line);
-  background: var(--ds-color-bg);
-}
-
-.app-frame__main {
-  display: grid;
-  align-content: start;
-  gap: var(--ds-space-20);
-  min-width: 0;
+.app-frame .ds-app__main {
   padding: var(--ds-space-24);
 }
 
-.app-frame__head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--ds-space-12);
+/* Wide samples take the whole stage. */
+.stage__stack:has(> :is(.ds-band, .app-frame)) {
+  max-width: none;
 }
 
-.app-frame__tools {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--ds-space-8);
+.app-frame--small {
+  width: 100%;
+  grid-template-columns: calc(var(--ds-size-sidebar) * 0.8) minmax(0, 1fr);
 }
 
-.app-frame__stats {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(calc(var(--ds-space-128) * 1.4), 1fr));
-  gap: var(--ds-space-12);
+.app-frame--small .ds-app__main {
+  padding: var(--ds-space-20);
+}
+
+@media (max-width: 767.98px) {
+  .app-frame .ds-app__side {
+    display: none;
+  }
 }
 
 .stat {
