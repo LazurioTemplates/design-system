@@ -1,12 +1,17 @@
 /* Filter chips narrow a list to one value at a time (all, or one person).
  * The chosen chip is filled with the action colour; the others are outlined.
- * Use a button with aria-pressed for each chip, or a link with aria-current
- * when each chip is its own address. */
+ * Group the chips in a fieldset with a visually hidden legend; use a button
+ * with aria-pressed for each chip, or a link with aria-current when each chip
+ * is its own address. */
 
 .ds-chips {
   display: flex;
   flex-wrap: wrap;
   gap: var(--ds-space-4);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
 }
 
 .ds-chip {
