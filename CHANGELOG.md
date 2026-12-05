@@ -6,6 +6,14 @@ The dated entries below (`YYYYMMDD`) come from before the template.
 
 ## Unreleased
 
+## 3.1.1 — 2026-12-05
+
+- **A select in an App keeps room for its chevron.** Inside `.ds-app` the
+  fields' shorter side padding also took the end padding of a select, so a
+  long option, or any option in a narrow select, ran under the chevron. The
+  select now keeps the chevron's room at its end and the chevron sits 12 px
+  from the edge, as the text does.
+
 ## 3.1.0 — 2026-12-04
 
 People who take the design system are guided through making it their own,

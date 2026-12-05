@@ -49,6 +49,16 @@
   padding-inline: var(--ds-space-12);
 }
 
+/* A select keeps the room of its chevron at its end, so a long option never
+ * runs under it. */
+.ds-app .ds-select {
+  padding-inline-end: calc(var(--ds-space-12) + var(--ds-size-icon-md) + var(--ds-space-8));
+}
+
+.ds-app .ds-select__chevron {
+  inset-inline-end: var(--ds-space-12);
+}
+
 .ds-app .ds-nav__link {
   min-height: var(--ds-size-app-nav-item);
   padding: 0 var(--ds-space-12);
