@@ -151,6 +151,12 @@ request keeps the module as it was; an undo is a reviewed revert, never a
 reset. Once merged, release the Organization's design system; its modules take
 the new state by moving their pin ([adoption.md](adoption.md#taking-a-newer-release)).
 
+### From 3.1.0 to 3.1.1
+
+Release 3.1.1 fixes the room of a select's chevron inside `.ds-app`; nothing
+else changes. Merge it as any release; modules move their pin to `#v3.1.1`
+with their next release.
+
 ### From 3.0.0 to 3.1.0
 
 Release 3.1.0 adds Getting started: the steps in `content/getting-started.json`
