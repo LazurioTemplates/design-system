@@ -109,6 +109,14 @@ everywhere the personal space names it. The package keeps its name
 `design-system`; only the repository is called `<slug>`.
 
 - **Nothing there**: go on with step 4.
+- **The root's declared slot, not founded yet**: the Organization root's
+  `modules.manifest.json` declares the root-level slot `design-system/`, as
+  the Organization template does, but there is no directory
+  `design-system/` in the root and no repository
+  `<Organization>/design-system`. This is no collision: go on with step 4
+  and the slug `design-system`; step 5 founds that slot. A declared slot
+  that names another repository or slug is refused by `lazurio module
+  create` (`root-slot-mismatch`): treat it as something unrelated below.
 - **An adoption of this template** (its history contains a release): this is
   an update, not an adoption. Follow
   [Taking an update](extending.md#taking-an-update-of-the-template) in that
