@@ -151,6 +151,14 @@ request keeps the module as it was; an undo is a reviewed revert, never a
 reset. Once merged, release the Organization's design system; its modules take
 the new state by moving their pin ([adoption.md](adoption.md#taking-a-newer-release)).
 
+### From 3.1.1 to 3.2.0
+
+Release 3.2.0 adds the adoption into a person's personal space (the module
+`brand`, root decision 0261 of LazurioPlatform) to `docs/adoption.md`, removes
+the scaffold's files there as a command, and lets an adopted copy pass
+`bun run check` (#7). The kit, its styles and its components do not change.
+Merge it as any release; modules move their pin to `#v3.2.0` when they like.
+
 ### From 3.1.0 to 3.1.1
 
 Release 3.1.1 fixes the room of a select's chevron inside `.ds-app`; nothing

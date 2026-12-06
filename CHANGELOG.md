@@ -6,6 +6,8 @@ The dated entries below (`YYYYMMDD`) come from before the template.
 
 ## Unreleased
 
+## 3.2.0 — 2026-12-06
+
 ### For whoever adopts it
 
 - The design system can be adopted into a person's personal space as well as
