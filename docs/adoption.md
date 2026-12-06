@@ -327,7 +327,7 @@ vendored Impeccable skill), ignoring `files`.
 
 In the App's `package.json`, under `dependencies`:
 
-- a template of the Marketplace (public): `"design-system": "github:LazurioTemplates/design-system#v3.1.1"`;
+- a template of the Marketplace (public): `"design-system": "github:LazurioTemplates/design-system#v3.2.0"`;
 - a module of an Organization (its design system is private):
   `"design-system": "git+ssh://git@github.com/<Organization>/design-system.git#v<version>"`;
 - a personal module (the person's own design system, adopted as `brand`):
