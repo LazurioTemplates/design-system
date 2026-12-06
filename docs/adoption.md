@@ -120,7 +120,9 @@ everywhere the personal space names it. The package keeps its name
   `--allow-unrelated-histories` (step 6), resolving by the rule above: the
   template's side for code, stack, tests, CI, documents and `CHANGELOG.md`;
   the Organization's for `lazurio.module.json`, the identity of
-  `lazurio.runtime` and its brand, which goes into `brand/` (step 7). From
+  `lazurio.runtime` and its brand, which goes into `brand/` (step 7). Skip
+  the removal of the scaffold's files in step 6: this module has no
+  scaffold, and every file the release lacks is the Organization's own. From
   then on the release is an ancestor and later releases merge normally.
 - **Something unrelated with that name**: do not reuse or overwrite
   anything. Tell the person what exists and agree on another slug, for
@@ -182,8 +184,15 @@ scaffold and the template both have by the rule above:
 | `app/v1/package.json` | `lazurio.runtime`: `id`, `title`, `company`, `module` | everything else |
 | everything else | | the template's; delete what only the scaffold had (its starter page and test) |
 
-Remove every file only the scaffold had, as a command after the merge (before
-its commit when it stopped for conflicts):
+**Only in a module that step 5 has just created**, whose `HEAD` before the
+merge is the scaffold's own commit: remove every file only the scaffold had,
+as a command after the merge (before its commit when it stopped for
+conflicts). It lists what the scaffold's commit has and the release lacks,
+which in a fresh module is exactly the scaffold's starter files. **Never** run
+it in an existing module (the unrelated-history case of step 3): there `HEAD`
+is the Organization's own design system, and the command would delete its
+brand, fonts, illustrations and pages. Resolve that merge by the rule above
+instead and keep every file of the Organization's own.
 
 ```sh
 comm -23 <(git ls-tree -r --name-only HEAD | sort) \
