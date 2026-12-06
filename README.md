@@ -23,7 +23,7 @@ creates a private module of that Organization and merges a release of this
 repository into it, so that later releases arrive as ordinary merges. Nothing
 is installed or published without the person's instruction.
 
-- Release **3.1.0** (see [`CHANGELOG.md`](CHANGELOG.md)); releases are
+- Release **3.2.0** (see [`CHANGELOG.md`](CHANGELOG.md)); releases are
   annotated tags `v<semver>` with a GitHub Release.
 - App generation `app/v1`: no data of its own; the content is Markdown and
   JSON in Git.
