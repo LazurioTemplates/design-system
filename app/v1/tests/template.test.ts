@@ -126,11 +126,20 @@ describe("template contract", () => {
     }
   });
 
-  test("the identity of the Organization is placeholders", () => {
+  // In the template the identity is the visible placeholders; in an adopted
+  // copy (an Organization's, or a person's personal module) it is the
+  // target's, set once by docs/adoption.md and consistent across both files
+  // (LazurioTemplates/design-system#7).
+  test("the identity is the placeholders in the template, and consistent in an adopted copy", () => {
     const module = JSON.parse(read("lazurio.module.json"));
-    expect(module.company).toBe("REPLACE-WITH-ORG-NAME");
-    expect(packageJson.lazurio.runtime.company).toBe("REPLACE-WITH-ORG-NAME");
-    expect(packageJson.lazurio.runtime.id).toStartWith("replace-with-org-slug-");
+    if (module.company === "REPLACE-WITH-ORG-NAME") {
+      expect(packageJson.lazurio.runtime.company).toBe("REPLACE-WITH-ORG-NAME");
+      expect(packageJson.lazurio.runtime.id).toStartWith("replace-with-org-slug-");
+      return;
+    }
+    expect(packageJson.lazurio.runtime.company).toBe(module.company);
+    expect(packageJson.lazurio.runtime.module).toBe(module.id);
+    expect(packageJson.lazurio.runtime.id).not.toStartWith("replace-with-org-slug-");
   });
 
   test("AGENTS.md, adoption.md and extending.md state the same merge rule", () => {
