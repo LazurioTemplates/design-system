@@ -6,6 +6,23 @@ The dated entries below (`YYYYMMDD`) come from before the template.
 
 ## Unreleased
 
+### For whoever adopts it
+
+- The design system can be adopted into a person's personal space as well as
+  into an Organization (root decision 0261 of LazurioPlatform). It is one
+  procedure in `docs/adoption.md`; in the personal space the person founds
+  the module alone with `lazurio module create personalspace/brand --stack
+  astro`, the repository is a private repository of their own account, there
+  are no Teams, and it never runs in production. The slug is `brand`, because
+  `lazurio module create` keeps `design-system` for an Organization's root;
+  the package keeps its name `design-system`, and a personal module pins it
+  as `git+ssh://git@github.com/<login>/brand.git#v<version>`.
+- `docs/adoption.md` removes every file only the scaffold had as a command.
+- An adopted copy passes `bun run check` (#7): the template's identity test
+  checks the placeholders only in the template and, in a copy, that the
+  identity is consistent; a brand name of several words no longer counts as
+  the other language on its pages.
+
 ## 3.1.1 — 2026-12-05
 
 - **A select in an App keeps room for its chevron.** Inside `.ds-app` the

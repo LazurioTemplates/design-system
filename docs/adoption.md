@@ -4,7 +4,12 @@ This guide is for the agent that works for a person. It has two parts:
 
 - [Adopting the template into an Organization](#adopting-the-template-into-an-organization):
   the Organization gets its own design system module, usually after
-  "Přidat do Organizace" in the Marketplace of Lazurio.
+  "Přidat do Organizace" in the Marketplace of Lazurio. The same procedure
+  takes it into a person's **personal space** ("Přidat do osobního
+  prostoru", root decision
+  [0261](https://github.com/Lazurio/LazurioPlatform/blob/main/docs/decision-register.md)
+  of LazurioPlatform): a paragraph **In the personal space** says where it
+  differs.
 - [Using the design system in another module](#using-the-design-system-in-another-module):
   a website, a knowledge base, an App or presentations add the
   Organization's design system (or, for a Marketplace template, this
@@ -36,7 +41,16 @@ The table of every path is in [`extending.md`](extending.md#who-owns-which-file)
 The result is a private module of the target Organization whose history
 contains the release's commit as an ancestor, with the target's identity
 (name, lease, Teams) and, unless the person chose the example, the target's
-own brand in `brand/`. Later releases reach it as ordinary merges
+own brand in `brand/`.
+
+**In the personal space** the result is the person's own design system for
+their personal modules (a freelancer's or a small business's brand before it
+grows into an Organization). It differs only in who acts, who owns the
+repository and what runs: the person founds the module alone, it is a private
+repository of their own GitHub account, there are no Teams, and it runs only
+in the person's Environment, never in production. Moving it into an
+Organization is planned by decision 0261 (target February 2027) but not built
+yet: until it is, nothing moves and no move is promised. Later releases reach it as ordinary merges
 ([Taking an update](extending.md#taking-an-update-of-the-template)).
 
 ### What you need before you start
@@ -46,7 +60,10 @@ own brand in `brand/`. Later releases reach it as ordinary merges
   immutable identity: fetch the tag and confirm that it resolves to that
   commit. If it does not, stop and report it.
 - The **target Organization**, as the person named it. Never pick another one
-  or a personal account instead.
+  or a personal account instead. **In the personal space** the target is the
+  personal space of this Environment's GitHub account: `lazurio module list
+  personalspace --json` lists it without a reason only when this account
+  holds it; never adopt into someone else's personal space.
 - The **start**: `sample` keeps the invented Example brand to explore it;
   `empty` replaces it with the Organization's own brand (step 7). When the
   brief does not say, ask.
@@ -67,6 +84,8 @@ gh api orgs/<Organization>/memberships/<login> --jq '.role,.state'   # admin, ac
 gh api repos/LazurioTemplates/design-system --jq .visibility          # public
 ```
 
+**In the personal space** the person founds it alone; no Owner check.
+
 `lazurio module create` for an Organization is run by an active Owner (admin)
 of that Organization. When the person is not one, do not look for another
 way: prepare the plan and a short request for an Owner (who and what to run),
@@ -80,6 +99,14 @@ ignored: a slot or directory `design-system` in the target's
 `modules.manifest.json`, `workspace/` or the root (Organizations often keep
 their design system as a root-level module), and a repository
 `<Organization>/design-system` on GitHub. Then:
+
+**In the personal space** the slug is `brand`: `lazurio module create` keeps
+`design-system` for an Organization's root and refuses it for a module
+(`reserved_slug`, Lazurio/LazurioPlatform#1436). Look in `lazurio module list
+personalspace --json` and on GitHub for `<login>/brand`; the cases below hold
+the same, and a slug agreed with the person is used for `<slug>` below,
+everywhere the personal space names it. The package keeps its name
+`design-system`; only the repository is called `<slug>`.
 
 - **Nothing there**: go on with step 4.
 - **An adoption of this template** (its history contains a release): this is
@@ -114,6 +141,19 @@ pool.
 lazurio module create <Organization>/<slug> --stack astro --teams <team,team> --dry-run --json
 ```
 
+**In the personal space**, from a task worktree of the Personalspace
+(`personalspace/<login>_GEN3/.worktrees/<task>`, on a branch other than
+`main`), without Teams:
+
+```sh
+lazurio module create personalspace/<slug> --stack astro --dry-run --json
+```
+
+It creates `<login>/<slug>` as a private repository of the person's account
+and declares the slot in the task worktree's `modules.manifest.json`. Commit
+that file there, push the branch and open the pull request into
+`<login>/<login>_GEN3`; merging it is the person's.
+
 Show the person the plan with what follows from it (the private repository,
 the Teams that get Write, the port, the release you will merge). Teams come
 from the Organization's real list; ask which ones, never invent one. Only
@@ -142,10 +182,23 @@ scaffold and the template both have by the rule above:
 | `app/v1/package.json` | `lazurio.runtime`: `id`, `title`, `company`, `module` | everything else |
 | everything else | | the template's; delete what only the scaffold had (its starter page and test) |
 
+Remove every file only the scaffold had, as a command after the merge (before
+its commit when it stopped for conflicts):
+
+```sh
+comm -23 <(git ls-tree -r --name-only HEAD | sort) \
+         <(git ls-tree -r --name-only <commit> | sort) | xargs -r git rm -q --
+```
+
+**In the personal space** keep exactly the identity the scaffold wrote:
+`company` is the person's login, the runtime `id` is
+`personalspace-<slug>-v1` and the port lease is from the personal range, so
+that the module never names its place anywhere else.
+
 ### 7. Make it the Organization's own
 
 **Identity** (always): in `brand/brand.json` set `repository` to the new
-module's repository (the viewer links each page to its source there), and in
+module's repository (in the personal space `<login>/<slug>`) (the viewer links each page to its source there), and in
 `brand/README.md` replace the line "Adopted from" with the release and commit
 you merged. Keep `LICENSE` and `NOTICE`; MIT and the third-party licences
 require them to stay with the copy.
@@ -218,6 +271,10 @@ Who may open the module follows the Organization's manifest and live GitHub
 grants. The Marketplace grants nothing. Change access only as the last step
 and only on the person's instruction.
 
+**In the personal space** there is no access step: nobody but the person
+reaches it. Its release (step 9) is a tag and a GitHub Release in the
+person's own repository, again only on their instruction.
+
 ## Using the design system in another module
 
 ### The one way: a package on a released tag
@@ -263,7 +320,9 @@ In the App's `package.json`, under `dependencies`:
 
 - a template of the Marketplace (public): `"design-system": "github:LazurioTemplates/design-system#v3.1.1"`;
 - a module of an Organization (its design system is private):
-  `"design-system": "git+ssh://git@github.com/<Organization>/design-system.git#v<version>"`.
+  `"design-system": "git+ssh://git@github.com/<Organization>/design-system.git#v<version>"`;
+- a personal module (the person's own design system, adopted as `brand`):
+  `"design-system": "git+ssh://git@github.com/<login>/brand.git#v<version>"`.
 
 Then `bun install` (it updates `bun.lock`; commit both). Never a branch, a
 bare commit without a tag, `file:` or a path.

@@ -61,7 +61,8 @@ function foreignWords(locale: Locale): Set<string> {
   const other: Locale = locale === "cs" ? "en" : "cs";
   const words = new Set<string>();
   const add = (mine: string, theirs: string) => {
-    if (mine !== theirs && theirs.length > 2 && theirs !== brandName) words.add(theirs);
+    if (mine !== theirs && theirs.length > 2 && !brandName.split(/\s+/).includes(theirs))
+      words.add(theirs);
   };
   for (const word of Object.values(WORDS)) add(word[locale], word[other]);
   for (const page of PAGES) add(page.label[locale], page.label[other]);
