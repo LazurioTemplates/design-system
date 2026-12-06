@@ -124,9 +124,9 @@ cd app/v1
 bun install --frozen-lockfile
 bun run tokens     # when brand/ or tokens/ changed
 bun run check      # types, Biome and every test, the build included
-lazurio module setup <path to the module> --root <Lazurio Folder> --json
+lazurio module readiness <absolute path to the module> --json
 ```
 
 Then look at the changed pages in a browser, in both languages and both
-themes, at 390 px and 1280 px. The expected `module setup` status is
-`current`.
+themes, at 390 px and 1280 px. The expected `module readiness` verdict is
+`ready-for-live`.

@@ -6,6 +6,16 @@ The dated entries below (`YYYYMMDD`) come from before the template.
 
 ## Unreleased
 
+### For whoever adopts it
+
+- `docs/adoption.md` says how an Organization founds its declared root slot:
+  `lazurio module create <Organization>/design-system` places the module at
+  the root's `design-system/`, from a LazurioPlatform release with
+  Lazurio/LazurioPlatform#1473.
+- The verification no longer names `lazurio module setup`, which Lazurio
+  does not have (#15): `AGENTS.md` and `docs/adoption.md` check
+  `lazurio module readiness <module> --json` for `ready-for-live`.
+
 ## 3.2.0 — 2026-12-06
 
 ### For whoever adopts it

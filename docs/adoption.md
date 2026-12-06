@@ -163,6 +163,16 @@ after the person confirms, run it with `--confirm <plan>` from the task
 worktree of the Organization root. Commit the declared slot and open the
 root's pull request; merging it is the person's Publication.
 
+With the slug `design-system`, where the Organization root declares the
+root-level slot `design-system/` (as the Organization template does), the
+command founds it in place: the module goes to the root's `design-system/`,
+not `workspace/`, and the root's pull request sets the slot `active`. This
+needs a LazurioPlatform release with Lazurio/LazurioPlatform#1473
+(`lazurio --version` and its release notes say whether it has it). An older
+release, or a root that does not declare the slot, refuses the name
+(`reserved_slug`): wait for that release, or agree another slug with the
+person as in step 3.
+
 ### 6. Merge the release so it stays an ancestor
 
 In a task worktree of the new module:
@@ -252,7 +262,8 @@ git merge-base --is-ancestor <commit> HEAD && echo ancestor
 Look at the viewer in a browser in both languages and both themes. Open the
 module's pull request with what you did, what you verified, the merged release
 and commit, and what is left. After both pull requests are merged and the
-module is on `main`, `lazurio module setup` must report it `current`.
+module is on `main`, `lazurio module readiness <absolute module directory>
+--json` must give the verdict `ready-for-live`.
 
 ### 9. Release the Organization's design system
 
