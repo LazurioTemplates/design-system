@@ -50,9 +50,10 @@ describe("template contract", () => {
     expect(read("LICENSE")).toStartWith("MIT License");
   });
 
-  test("its guides name only commands Lazurio has", () => {
+  test("no guide asks for `lazurio module setup`; the verification names `module readiness`", () => {
     // Lazurio has no `module setup` (#15); the verification checks the module
-    // with `module readiness` for the verdict ready-for-live.
+    // with `module readiness` for the verdict ready-for-live. This checks only
+    // these two strings, not every command a guide names.
     const guides = [
       "AGENTS.md",
       "README.md",
