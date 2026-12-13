@@ -14,7 +14,10 @@ The dated entries below (`YYYYMMDD`) come from before the template.
   Lazurio/LazurioPlatform#1473.
 - The verification no longer names `lazurio module setup`, which Lazurio
   does not have (#15): `AGENTS.md` and `docs/adoption.md` check
-  `lazurio module readiness <module> --json` for `ready-for-live`.
+  `lazurio module readiness <module> --json` for `ready-for-live`. A
+  template test fails when a guide names `lazurio module setup` again or
+  when `AGENTS.md` or `docs/adoption.md` no longer name
+  `lazurio module readiness`.
 
 ## 3.2.0 — 2026-12-06
 
