@@ -50,6 +50,20 @@ describe("template contract", () => {
     expect(read("LICENSE")).toStartWith("MIT License");
   });
 
+  test("its guides name only commands Lazurio has", () => {
+    // Lazurio has no `module setup` (#15); the verification checks the module
+    // with `module readiness` for the verdict ready-for-live.
+    const guides = [
+      "AGENTS.md",
+      "README.md",
+      ...readdirSync(join(root, "docs")).map((f) => `docs/${f}`),
+    ].filter((path) => path.endsWith(".md"));
+    for (const path of guides) expect(read(path), path).not.toContain("lazurio module setup");
+    for (const path of ["AGENTS.md", "docs/adoption.md"]) {
+      expect(read(path), path).toContain("lazurio module readiness <absolute");
+    }
+  });
+
   test("pins Bun and every dependency exactly", () => {
     expect(packageJson.packageManager).toMatch(/^bun@\d+\.\d+\.\d+$/);
     const ranges = Object.entries({
