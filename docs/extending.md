@@ -155,6 +155,13 @@ request keeps the module as it was; an undo is a reviewed revert, never a
 reset. Once merged, release the Organization's design system; its modules take
 the new state by moving their pin ([adoption.md](adoption.md#taking-a-newer-release)).
 
+### From 3.2.0 to 3.2.1
+
+Release 3.2.1 moves the App to Bun 1.5.0, checks the template on Linux only
+and corrects `docs/adoption.md`. The kit, its styles and its components do not
+change. Merge it as any release; modules move their pin to `#v3.2.1` when they
+like.
+
 ### From 3.1.1 to 3.2.0
 
 Release 3.2.0 adds the adoption into a person's personal space (the module

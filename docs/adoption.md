@@ -269,8 +269,15 @@ git merge-base --is-ancestor <commit> HEAD && echo ancestor
 Look at the viewer in a browser in both languages and both themes. Open the
 module's pull request with what you did, what you verified, the merged release
 and commit, and what is left. After both pull requests are merged and the
-module is on `main`, `lazurio module readiness <absolute module directory>
---json` must give the verdict `ready-for-live`.
+module is on `main`, run `lazurio module readiness <absolute module directory>
+--json`. Only the verdict `ready-for-live` says that the viewer is ready to be
+released as an Application. Until
+[Lazurio/LazurioPlatform#1886](https://github.com/Lazurio/LazurioPlatform/issues/1886)
+is solved, Lazurio cannot read some of the viewer's own pages and the verdict
+is `not-ready` (`source-incomplete`). The viewer's readiness is then **not
+verified**: say so in the handoff as an open point, and do not release the
+viewer as an Application. The package the Organization's modules depend on
+does not wait for it.
 
 ### 9. Release the Organization's design system
 
@@ -345,7 +352,7 @@ vendored Impeccable skill), ignoring `files`.
 
 In the App's `package.json`, under `dependencies`:
 
-- a template of the Marketplace (public): `"design-system": "github:LazurioTemplates/design-system#v3.2.0"`;
+- a template of the Marketplace (public): `"design-system": "github:LazurioTemplates/design-system#v3.2.1"`;
 - a module of an Organization (its design system is private):
   `"design-system": "git+ssh://git@github.com/<Organization>/design-system.git#v<version>"`;
 - a personal module (the person's own design system, adopted as `brand`):
