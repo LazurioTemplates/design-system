@@ -129,6 +129,6 @@ lazurio module readiness <absolute path to the module> --json
 
 Then look at the changed pages in a browser, in both languages and both
 themes, at 390 px and 1280 px. The expected `module readiness` verdict is
-`ready-for-live`; until [Lazurio/LazurioPlatform#1886](https://github.com/Lazurio/LazurioPlatform/issues/1886)
-is solved it is `not-ready` with the one finding `source-incomplete` on
-`.astro` files under `app/v1/src/`.
+`ready-for-live`. Until [Lazurio/LazurioPlatform#1886](https://github.com/Lazurio/LazurioPlatform/issues/1886)
+is solved it is `not-ready` (`source-incomplete`): say in the pull request
+that the readiness is not verified, never that it passed.

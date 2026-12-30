@@ -29,8 +29,9 @@ The dated entries below (`YYYYMMDD`) come from before the template.
   `lazurio module readiness <module> --json` for `ready-for-live`. A
   template test fails when a guide names `lazurio module setup` again or
   when `AGENTS.md` or `docs/adoption.md` no longer name
-  `lazurio module readiness`. Both say which finding to expect until Lazurio
-  can read the viewer's pages (Lazurio/LazurioPlatform#1886).
+  `lazurio module readiness`. Until Lazurio can read the viewer's pages
+  (Lazurio/LazurioPlatform#1886) the verdict is `not-ready`; both say that the
+  viewer's readiness is then not verified.
 
 ## 3.2.0 — 2026-12-06
 
