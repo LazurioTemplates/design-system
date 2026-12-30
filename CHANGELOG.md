@@ -6,6 +6,16 @@ The dated entries below (`YYYYMMDD`) come from before the template.
 
 ## Unreleased
 
+### For whoever runs it
+
+- Bun 1.5.0 instead of 1.4.4, which has a published advisory rated high
+  (GHSA-p268-p2w7-qr8x, fixed in 1.4.5). The version stands only in
+  `app/v1/package.json`; the CI reads it from there. The App does not change.
+- The CI runs on Linux only. `.github/workflows/windows-portability.yml` is
+  gone, and so is the test that every path checks out on Windows. An
+  Organization that wants its App checked on Windows keeps that workflow as
+  its own.
+
 ### For whoever adopts it
 
 - `docs/adoption.md` says how an Organization founds its declared root slot:
