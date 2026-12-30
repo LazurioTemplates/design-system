@@ -269,8 +269,13 @@ git merge-base --is-ancestor <commit> HEAD && echo ancestor
 Look at the viewer in a browser in both languages and both themes. Open the
 module's pull request with what you did, what you verified, the merged release
 and commit, and what is left. After both pull requests are merged and the
-module is on `main`, `lazurio module readiness <absolute module directory>
---json` must give the verdict `ready-for-live`.
+module is on `main`, run `lazurio module readiness <absolute module directory>
+--json`. The verdict is to be `ready-for-live`. Until
+[Lazurio/LazurioPlatform#1886](https://github.com/Lazurio/LazurioPlatform/issues/1886)
+is solved, Lazurio cannot read some of the viewer's own pages and answers
+`not-ready` with one finding, `source-incomplete`, on `.astro` files under
+`app/v1/src/`. That one finding is expected; report it and do not work around
+it. Any other finding, or another file, is yours to solve.
 
 ### 9. Release the Organization's design system
 
