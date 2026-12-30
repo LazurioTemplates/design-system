@@ -77,10 +77,8 @@ describe("template contract", () => {
   });
 
   test("CI runs the pinned Bun and the one check", () => {
-    const bun = packageJson.packageManager.replace("bun@", "");
     const workflow = read(".github/workflows/check.yml");
-    expect(workflow).toContain(`bun-version: ${bun}`);
-    expect(workflow).toContain(`test "$(bun --version)" = "${bun}"`);
+    expect(workflow).toContain("bun-version-file: app/v1/package.json");
     expect(workflow).toContain("run: bun run check");
   });
 

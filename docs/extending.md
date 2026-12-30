@@ -15,7 +15,7 @@ stack profile **[`content@2027.04`](https://github.com/Lazurio/LazurioPlatform/b
 
 | Tool | Version | Why |
 | --- | --- | --- |
-| Bun (`packageManager`, runtime, tests) | 1.4.4 | The App's runtime in Lazurio; `bun test` needs no other runner |
+| Bun (runtime, tests) | `packageManager` in `app/v1/package.json` | The App's runtime in Lazurio; `bun test` needs no other runner |
 | Astro | 7.4.5 | Static build, content collections |
 | `@astrojs/check` | 0.9.12 | Type check of `.astro` files |
 | TypeScript | 6.0.3 | `astro check` does not support TypeScript 7 yet |
@@ -33,6 +33,10 @@ its Markdown and YAML formatters off and leaves `.astro` files out.
 register it: Astro renders its pages without Vite's `transformIndexHtml`,
 which `viteDevFramePlugin` needs, so the `content` profile takes the pin
 without a plugin until module-kit offers a way for Astro.
+
+Bun moves on its own, not with a profile release: `packageManager` in
+`app/v1/package.json` is its version, with `@types/bun` at the same one, and
+the CI reads it from there.
 
 Beside the App, `package.json` at the root of the repository is the design
 system's **package** (`design-system`): it exports `app/v1/kit` to the modules

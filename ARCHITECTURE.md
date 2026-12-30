@@ -74,5 +74,5 @@ content in both languages, the static build (every page in both languages, one
 language per screen, one `h1`, unique ids, live links, named controls and
 dialogs), the parity of the Astro and React components, a busy button that
 does not act again in a real browser (Chrome), the start contract of
-the Module Standard, paths that check out on Windows and the template
-contract.
+the Module Standard, no two paths that differ only in case and the
+template contract.
